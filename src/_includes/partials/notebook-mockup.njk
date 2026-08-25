@@ -1,0 +1,60 @@
+{#
+  notebook-mockup.njk — marco de notebook con el mockup REAL de cada proyecto
+  embebido vía <iframe> (la página exportada tal cual), no una captura estática.
+  Ver /docs/decidata-diseno/references/05-mockups-estandar.md.
+
+  Uso:
+    {% from "partials/notebook-mockup.njk" import notebookMockup %}
+    {{ notebookMockup(proyecto.pantallas, proyecto.nombre, loop.index) }}
+
+  Parámetros:
+    pantallas (array, opcional) — [{ nombre, ruta }, ...] desde proyectos.json.
+                                    ruta apunta a public/mockups/[slug]/pantalla-XX-*/index.html
+    nombre    (string, requerido) — nombre del proyecto, para el alt/title del iframe.
+    idSufijo  (string|number, requerido) — valor único (ej. loop.index) para que
+                                    los data-attributes no choquen entre notebooks
+                                    de distintos proyectos en la misma página.
+
+  Si "pantallas" está vacío o no existe, se muestra el placeholder de texto
+  dentro del marco (sin iframe roto). Nunca modificar el HTML/CSS interno de
+  los mockups exportados en public/mockups/** desde este partial.
+#}
+
+{% macro notebookMockup(pantallas, nombre, idSufijo) %}
+  {% set notebookId = "notebook-" + (idSufijo | string) %}
+  <div class="notebook-mockup">
+    <div class="notebook-mockup__pantalla-marco">
+      <span class="notebook-mockup__camara"></span>
+      <div class="notebook-mockup__pantalla">
+        {% if pantallas and pantallas.length > 0 %}
+          <div class="notebook-mockup__lienzo">
+            <iframe
+              class="notebook-mockup__iframe"
+              src="{{ pantallas[0].ruta }}"
+              title="Mockup real de {{ nombre }} — {{ pantallas[0].nombre }}"
+              loading="lazy"
+              scrolling="no"
+              data-notebook-iframe="{{ notebookId }}"
+            ></iframe>
+          </div>
+        {% else %}
+          <span class="notebook-mockup__placeholder">mockup real</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="notebook-mockup__bisagra"></div>
+    <div class="notebook-mockup__base">
+      <span class="notebook-mockup__muesca"></span>
+    </div>
+  </div>
+
+  {% if pantallas and pantallas.length > 1 %}
+    <div class="notebook-mockup__tabs" role="group" aria-label="Pantallas de {{ nombre }}" data-notebook-tabs="{{ notebookId }}">
+      {% for pantalla in pantallas %}
+        <button type="button"
+          class="notebook-mockup__tab{% if loop.first %} is-active{% endif %}"
+          data-ruta="{{ pantalla.ruta }}">{{ pantalla.nombre }}</button>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}

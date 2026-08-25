@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Aptitud Centro — Historial de pagos (mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-page': '#0B2240',
+            'bg-card': '#132C4D',
+            'bg-input': '#0F2545',
+            'border-subtle': '#1D3B60',
+            'accent-cyan': '#2EB9FE',
+            'text-primary': '#FFFFFF',
+            'text-secondary': '#7FA9CF',
+            'text-muted': '#6089AF',
+            'text-on-accent': '#0B2240',
+            estado: {
+              'al-dia-bg': 'rgba(0,230,138,0.15)',
+              'al-dia-text': '#00E68A',
+              'al-dia-bar': '#00E68A',
+              'pendiente-bg': 'rgba(255,162,61,0.15)',
+              'pendiente-text': '#FFA23D',
+              'pendiente-bar': '#FFA23D',
+              'deuda-bg': 'rgba(255,92,92,0.15)',
+              'deuda-text': '#FF5C5C',
+              'deuda-bar': '#FF5C5C',
+              'error-text': '#FF5C5C',
+            },
+            'pin-row-bg': 'rgba(46,185,254,0.06)',
+          },
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html, body { background: #0B2240; min-width: 1280px; }
+    .drawer-scroll { scrollbar-width: thin; scrollbar-color: #1d3b60 transparent; }
+    .drawer-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .drawer-scroll::-webkit-scrollbar-track { background: transparent; }
+    .drawer-scroll::-webkit-scrollbar-thumb { background-color: #1d3b60; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-bg-page font-inter text-text-primary">
+
+  <div class="flex min-h-screen flex-col bg-bg-page">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b border-border-subtle bg-bg-card px-4 md:px-6">
+      <div class="drawer-scroll flex flex-1 items-center gap-2 overflow-x-auto">
+        <img src="../assets/icon-192.png" alt="" class="h-7 w-7 shrink-0 rounded-md" />
+        <span class="shrink-0 font-montserrat text-base font-extrabold tracking-tight text-text-primary md:text-lg">
+          Aptitud Centro
+        </span>
+        <div class="ml-2 flex shrink-0 items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-text-secondary"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+          <div role="group" aria-label="Filtro de sucursal" class="flex flex-wrap items-center gap-2">
+            <button type="button" aria-pressed="true" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-accent-cyan bg-bg-input text-[#8FDBFF]">Todas</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Centro</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Norte</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" aria-label="Cerrar sesión" class="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+      </button>
+    </header>
+
+    <!-- Top nav -->
+    <nav class="sticky top-14 z-30 flex overflow-x-auto border-b border-border-subtle bg-bg-card px-2 md:px-6">
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+        Inicio
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+        Asistencia
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        Alumnos
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-accent-cyan text-accent-cyan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
+        Pagos
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+        Resúmenes
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        Configuración
+      </button>
+    </nav>
+
+    <main class="flex-1 px-4 pb-8 pt-4 md:px-6 md:pt-6">
+      <div class="mx-auto flex max-w-4xl flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-montserrat text-xl font-extrabold text-text-primary">Pagos</h1>
+            <p class="mt-1 font-inter text-[13px] text-text-secondary">Cargos, pagos y estado de cuenta de los alumnos.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="flex items-center gap-1.5 rounded-[10px] bg-accent-cyan px-4 py-2 font-montserrat text-[13px] font-bold text-text-on-accent">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
+              Registrar pago
+            </button>
+          </div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto border-b border-border-subtle">
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-accent-cyan text-accent-cyan">Historial de pagos</button>
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">Pendientes de validar</button>
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">Sin cargo generado</button>
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">Deudores</button>
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">Historial y estado de cuenta</button>
+        </div>
+
+        <!-- HistorialPagosSection -->
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="buscar" class="font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Buscar alumno</label>
+            <input id="buscar" type="text" placeholder="Nombre o DNI…"
+              class="h-11 w-full rounded-[10px] border border-border-subtle bg-bg-input px-3 font-inter text-base text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent-cyan focus-visible:ring-2 focus-visible:ring-accent-cyan xl:h-10 xl:text-[13px]" />
+          </div>
+
+          <div class="sticky top-24 z-20 flex items-center justify-between rounded-[10px] border border-border-subtle bg-bg-input px-4 py-2.5">
+            <span id="seleccion-label" class="font-inter text-[13px] text-text-secondary">2 pagos seleccionados</span>
+            <p id="total-label" class="font-montserrat text-[15px] font-extrabold text-text-primary">Total: $36.000</p>
+          </div>
+
+          <div class="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-card">
+            <div class="drawer-scroll overflow-x-auto">
+              <table class="min-w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-border-subtle">
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary w-10">
+                      <input type="checkbox" id="check-all" class="h-4 w-4 rounded accent-accent-cyan outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan" aria-label="Seleccionar todos los pagos" />
+                    </th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Alumno</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Período</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Sucursal</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Profesor</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Monto</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Fecha de pago</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary text-right"></th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="font-inter text-[11px] text-text-secondary">Máximo 5 filas fijadas.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="static mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-border-subtle bg-bg-page py-3 font-inter text-[11px] text-text-secondary md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:h-8 md:flex-nowrap md:px-4 md:py-0">
+      <img src="../assets/decidata-logo-white.png" alt="deciDATA" class="h-[14px] w-auto opacity-70" />
+      <span>deciDATA</span>
+      <span>© 2026 · Todos los derechos reservados</span>
+    </footer>
+  </div>
+
+  <script>
+    const PIN_ICON_OUTLINE = '<path d="M9.5 3h5" /><path d="M9.5 3v5.1l-2.62 5.24a1 1 0 0 0 .9 1.45h8.44a1 1 0 0 0 .9-1.45L14.5 8.1V3" /><path d="M12 14.8V21" />'
+    const PIN_ICON_FILLED = '<path d="M14.5 2a1 1 0 0 1 1 1v5.1l2.62 5.24a1 1 0 0 1-.9 1.45H13v6.2a1 1 0 1 1-2 0v-6.2H6.78a1 1 0 0 1-.9-1.45L8.5 8.1V3a1 1 0 0 1 1-1z" />'
+
+    // Datos 100% ficticios — solo para fines de demostración visual.
+    const PAGOS = [
+      { id: 'p1', alumno: 'Gómez, Lucía', periodo: 'AGO-26', sucursal: 'Sede Centro', profesor: 'Fernández, Martín', monto: 18000, fecha: '03-08-2026', fijado: false, sel: true },
+      { id: 'p2', alumno: 'Pereyra, Tomás', periodo: 'AGO-26', sucursal: 'Sede Norte', profesor: 'Ibáñez, Carla', monto: 18000, fecha: '04-08-2026', fijado: false, sel: true },
+      { id: 'p3', alumno: 'Acosta, Valentina', periodo: 'JUL-26', sucursal: 'Sede Centro', profesor: 'Fernández, Martín', monto: 16500, fecha: '29-07-2026', fijado: true, sel: false },
+      { id: 'p4', alumno: 'Rodríguez, Bruno', periodo: 'AGO-26', sucursal: 'Sede Centro', profesor: 'Suárez, Paula', monto: 20000, fecha: '05-08-2026', fijado: false, sel: false },
+      { id: 'p5', alumno: 'Medina, Camila', periodo: 'AGO-26', sucursal: 'Sede Norte', profesor: 'Ibáñez, Carla', monto: 18000, fecha: '06-08-2026', fijado: false, sel: false },
+      { id: 'p6', alumno: 'Ferreyra, Iván', periodo: 'AGO-26', sucursal: 'Sede Centro', profesor: 'Fernández, Martín', monto: 18000, fecha: '07-08-2026', fijado: false, sel: false },
+      { id: 'p7', alumno: 'Suárez, Agustina', periodo: 'AGO-26', sucursal: 'Sede Norte', profesor: 'Ibáñez, Carla', monto: 22000, fecha: '08-08-2026', fijado: false, sel: false },
+      { id: 'p8', alumno: 'Molina, Santiago', periodo: 'JUL-26', sucursal: 'Sede Centro', profesor: 'Suárez, Paula', monto: 16500, fecha: '30-07-2026', fijado: false, sel: false },
+      { id: 'p9', alumno: 'Torres, Julieta', periodo: 'AGO-26', sucursal: 'Sede Centro', profesor: 'Fernández, Martín', monto: 18000, fecha: '10-08-2026', fijado: false, sel: false },
+      { id: 'p10', alumno: 'Villalba, Nicolás', periodo: 'AGO-26', sucursal: 'Sede Norte', profesor: 'Ibáñez, Carla', monto: 18000, fecha: '11-08-2026', fijado: false, sel: false },
+    ]
+
+    const fmtMoneda = (n) => '$' + n.toLocaleString('es-AR')
+    const fmtTotal = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })
+
+    function ordenados() {
+      return [...PAGOS].sort((a, b) => Number(b.fijado) - Number(a.fijado))
+    }
+
+    function render() {
+      const tbody = document.getElementById('tabla-body')
+      tbody.innerHTML = ''
+      ordenados().forEach((p) => {
+        const tr = document.createElement('tr')
+        tr.className = `border-b border-border-subtle last:border-b-0 ${p.fijado ? 'border-l-[3px] border-l-accent-cyan bg-pin-row-bg' : ''}`
+        tr.innerHTML = `
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">
+            <input type="checkbox" data-id="${p.id}" class="row-check h-4 w-4 rounded accent-accent-cyan outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan" ${p.sel ? 'checked' : ''} aria-label="Seleccionar pago de ${p.alumno}" />
+          </td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">
+            ${p.fijado ? `<div class="flex flex-col items-start gap-1"><span class="inline-flex w-fit items-center gap-1 rounded-full bg-accent-cyan px-2 py-0.5 font-inter text-[10px] font-semibold text-text-on-accent"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">${PIN_ICON_FILLED}</svg>Fijado</span>${p.alumno}</div>` : p.alumno}
+          </td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${p.periodo}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${p.sucursal}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${p.profesor}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${fmtMoneda(p.monto)}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${p.fecha}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary text-right">
+            <button type="button" data-id="${p.id}" class="pin-btn flex h-7 w-7 shrink-0 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent-cyan ${p.fijado ? 'text-accent-cyan' : 'text-text-secondary hover:text-text-primary'}" aria-label="Fijar pago de ${p.alumno}" aria-pressed="${p.fijado}">
+              <svg width="14" height="14" viewBox="0 0 24 24" ${p.fijado ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${p.fijado ? PIN_ICON_FILLED : PIN_ICON_OUTLINE}</svg>
+            </button>
+          </td>`
+        tbody.appendChild(tr)
+      })
+
+      document.querySelectorAll('.row-check').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const p = PAGOS.find((x) => x.id === e.target.dataset.id)
+          p.sel = e.target.checked
+          updateSummary()
+        })
+      })
+      document.querySelectorAll('.pin-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PAGOS.find((x) => x.id === btn.dataset.id)
+          const fijadas = PAGOS.filter((x) => x.fijado).length
+          if (!p.fijado && fijadas >= 5) return
+          p.fijado = !p.fijado
+          render()
+        })
+      })
+
+      const checkAll = document.getElementById('check-all')
+      checkAll.checked = PAGOS.every((p) => p.sel)
+      updateSummary()
+    }
+
+    function updateSummary() {
+      const seleccionados = PAGOS.filter((p) => p.sel)
+      const total = seleccionados.reduce((acc, p) => acc + p.monto, 0)
+      document.getElementById('seleccion-label').textContent =
+        seleccionados.length > 0
+          ? `${seleccionados.length} pago${seleccionados.length === 1 ? '' : 's'} seleccionado${seleccionados.length === 1 ? '' : 's'}`
+          : 'Ningún pago seleccionado'
+      document.getElementById('total-label').textContent = 'Total: ' + fmtTotal.format(total)
+    }
+
+    document.getElementById('check-all').addEventListener('change', (e) => {
+      PAGOS.forEach((p) => (p.sel = e.target.checked))
+      render()
+    })
+
+    render()
+  </script>
+</body>
+</html>

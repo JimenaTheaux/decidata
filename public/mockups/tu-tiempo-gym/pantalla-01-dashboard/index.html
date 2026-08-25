@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Tu Tiempo Gym — Dashboard (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#81d247; --primary-d:#6ab83a; --mint:#ddecca; --mint-d:#c8e0a8;
+    --sidebar:#1a3a0a; --sidebar-text:#2a4a18; --green-text:#3a5a20;
+    --surface:#f5f5f5; --card:#ffffff; --card-hover:#f0f7e8;
+    --text-primary:#1a3a0a; --text-secondary:#4a6a30; --text-muted:#727272;
+    --border:#ddeec8; --border-s:#c8e0a8;
+    --success:#16a34a; --success-bg:#f0fdf4; --error:#dc2626; --error-bg:#fef2f2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;font-family:'DM Sans',sans-serif;background:var(--surface);-webkit-font-smoothing:antialiased;}
+  body{width:1280px;min-height:800px;position:relative;color:var(--text-primary);}
+  .app{display:flex;min-height:800px;}
+
+  /* Sidebar */
+  .sidebar{position:fixed;left:0;top:0;height:800px;width:190px;background:#fff;display:flex;flex-direction:column;border-right:1px solid var(--border);z-index:10;}
+  .sidebar-head{padding:18px 18px 14px;border-bottom:1px solid var(--border);}
+  .logo-box{width:30px;height:30px;border-radius:7px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:9px;}
+  .logo-box span{font-size:14px;font-weight:900;color:var(--sidebar);}
+  .brand-name{font-size:12px;font-weight:700;color:var(--text-primary);letter-spacing:-0.01em;margin:0;}
+  .brand-sub{font-size:9px;color:var(--text-muted);margin:1px 0 0;}
+  .nav{flex:1;padding:10px 8px 0;}
+  .nav-label{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(114,114,114,.6);padding:0 8px 2px;}
+  .nav-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;margin-bottom:1px;font-size:11px;color:var(--text-secondary);border-left:3px solid transparent;text-decoration:none;}
+  .nav-item svg{flex-shrink:0;}
+  .nav-item.active{background:var(--mint);color:var(--text-primary);font-weight:600;border-left-color:var(--primary);}
+  .sidebar-foot{padding:12px;border-top:1px solid var(--border);}
+  .sidebar-foot .who{font-size:10px;color:var(--text-muted);margin:0 0 8px;padding:0 9px;}
+  .logout{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;font-size:11px;color:var(--text-muted);}
+
+  /* Main */
+  .main{flex:1;margin-left:190px;display:flex;flex-direction:column;min-height:800px;}
+  .topbar{height:48px;background:var(--primary);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;position:sticky;top:0;}
+  .topbar .title{font-size:13px;font-weight:700;color:var(--sidebar);}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--sidebar);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--primary);}
+  .content{flex:1;padding:20px;min-width:0;}
+
+  /* Page header */
+  .page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  h1{font-size:20px;font-weight:700;letter-spacing:-0.01em;margin:0;color:var(--text-primary);}
+  .subtitle{font-size:12px;color:var(--text-muted);margin:2px 0 0;}
+  .period-input{background:#fff;border-radius:8px;padding:9px 12px;font-size:13px;border:1px solid var(--border);color:var(--text-primary);width:170px;font-family:inherit;}
+
+  /* KPI grid row1 */
+  .kpi-row1{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:12px;}
+  .kpi-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:13px;}
+  .kpi-top{display:flex;align-items:center;justify-content:between;justify-content:space-between;margin-bottom:6px;}
+  .kpi-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);}
+  .kpi-label-row{display:flex;align-items:center;gap:6px;}
+  .kpi-value{font-size:22px;font-weight:900;letter-spacing:-0.01em;line-height:1;color:var(--text-primary);}
+  .icon-badge{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .eye{color:var(--text-muted);}
+
+  .hero{background:#ddecca;border:1px solid #b3d981;}
+  .hero .kpi-label{color:#4a6a30;}
+  .hero .kpi-value{color:var(--sidebar);}
+  .hero .eye{color:#4a6a30;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+  .chip{font-size:9px;font-weight:600;padding:2px 6px;border-radius:9999px;}
+  .chip.ninas{background:#eff6ff;color:#2563eb;}
+  .chip.adol{background:#f0fdf4;color:#16a34a;}
+  .chip.adultas{background:#faf5ff;color:#7c3aed;}
+
+  .deudoras-card{cursor:default;}
+  .deudoras-card .kpi-value{color:var(--error);}
+  .deudoras-link{font-size:10px;color:var(--text-muted);margin-top:8px;}
+
+  .pill-nx{display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:#FF6200;color:#fff;font-weight:700;font-size:10px;padding:2px 6px;}
+  .logo-bancor{width:22px;height:22px;border-radius:6px;background:#032830;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:700;font-size:13px;}
+
+  /* Row of 3: KPI edad / dias clase / ganancia */
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+  .panel-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin:0 0 16px;}
+  .panel-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .panel-title-row h3{font-size:13px;font-weight:600;color:var(--text-primary);margin:0;}
+  .panel-title-row span{font-size:10px;color:var(--text-muted);}
+
+  /* bar chart edad */
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .bar-label{font-size:10px;color:var(--text-muted);width:32px;flex-shrink:0;text-align:right;}
+  .bar-track{flex:1;height:11px;border-radius:0 6px 6px 0;background:transparent;position:relative;}
+  .bar-fill{height:11px;border-radius:0 4px 4px 0;background:var(--primary);}
+  .bar-fill.zero{background:var(--mint);}
+  .bar-footer{font-size:10px;color:var(--text-muted);text-align:right;margin-top:4px;}
+
+  /* donut */
+  .donut-wrap{display:flex;align-items:center;gap:16px;height:100%;}
+  .legend-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .legend-name{font-size:11px;color:var(--text-secondary);flex:1;}
+  .legend-count{font-size:12px;font-weight:600;color:var(--text-primary);}
+  .legend-pct{font-size:10px;color:var(--text-muted);width:32px;text-align:right;}
+  .legend-total{border-top:1px solid var(--border);margin-top:4px;padding-top:4px;display:flex;justify-content:space-between;}
+  .legend-total span:first-child{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;}
+  .legend-total span:last-child{font-size:12px;font-weight:600;color:var(--text-primary);}
+
+  /* line chart */
+  .line-chart-wrap{height:220px;}
+
+  /* accesos rapidos */
+  .accesos-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin:0 0 12px;}
+  .accesos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .acceso-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:12px;border:1px solid var(--border);background:#fff;text-align:center;}
+  .acceso-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .acceso-label{font-size:12px;font-weight:600;color:var(--text-primary);margin:0;line-height:1.2;}
+  .acceso-desc{font-size:10px;color:var(--text-muted);margin:2px 0 0;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <div class="logo-box"><span>T</span></div>
+      <p class="brand-name">Tu Tiempo Gym</p>
+      <p class="brand-sub">Sistema de gestión</p>
+    </div>
+    <nav class="nav">
+      <p class="nav-label">Menú</p>
+      <a class="nav-item active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alumnas</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Pagos</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>Egresos</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Asistencia</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Cumpleaños</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</a>
+    </nav>
+    <div class="sidebar-foot">
+      <p class="who">Jimena Theaux</p>
+      <div class="logout"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar sesión</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <span class="title">Dashboard</span>
+      <div class="avatar">JT</div>
+    </div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Agosto 2026</p>
+        </div>
+        <input class="period-input" value="Agosto 2026" readonly>
+      </div>
+
+      <!-- KPI row 1 -->
+      <div class="kpi-row1">
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-label">Ingresos</span><svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
+          <p class="kpi-value">$1.240.000</p>
+          <div class="icon-badge" style="background:rgba(129,210,71,.1);margin-top:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#81d247" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-label">Egresos</span><svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
+          <p class="kpi-value">$310.000</p>
+          <div class="icon-badge" style="background:rgba(220,38,38,.1);margin-top:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div>
+        </div>
+        <div class="card hero">
+          <div class="kpi-top"><span class="kpi-label">Ganancia neta</span><svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <p class="kpi-value">$930.000</p>
+        </div>
+        <div class="card deudoras-card">
+          <div class="kpi-top"><span class="kpi-label">Deudoras</span><div class="icon-badge" style="background:rgba(220,38,38,.1);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>
+          <p class="kpi-value" style="color:var(--error);">6</p>
+          <p class="deudoras-link">Ver listado →</p>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kpi-label">Alumnas</span><div class="icon-badge" style="background:rgba(129,210,71,.1);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#81d247" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div>
+          <p class="kpi-value">58</p>
+          <div class="chips">
+            <span class="chip ninas">18 Niñas</span>
+            <span class="chip adol">15 Adolescentes</span>
+            <span class="chip adultas">25 Adultas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI row 2: medios de pago -->
+      <div class="kpi-row2">
+        <div class="card">
+          <div class="kpi-top">
+            <div class="kpi-label-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#81d247" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg><span class="kpi-label">Efectivo</span></div>
+            <svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </div>
+          <p class="kpi-value">$480.000</p>
+        </div>
+        <div class="card">
+          <div class="kpi-top">
+            <div class="kpi-label-row"><span class="pill-nx">NX</span><span class="kpi-label">Naranja X</span></div>
+            <svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </div>
+          <p class="kpi-value">$520.000</p>
+        </div>
+        <div class="card">
+          <div class="kpi-top">
+            <div class="kpi-label-row"><span class="logo-bancor">B</span><span class="kpi-label">Córdoba</span></div>
+            <svg class="eye" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </div>
+          <p class="kpi-value">$240.000</p>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="row3">
+        <!-- Alumnas por edad -->
+        <div class="card">
+          <p class="panel-title">Alumnas por edad</p>
+          <div>
+            <div class="bar-row"><span class="bar-label">3-5</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">6-11</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">12-17</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">18-25</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">26-29</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">30-39</span><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">40-49</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">50-59</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">60-69</span><div class="bar-track"><div class="bar-fill zero" style="width:2%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">70+</span><div class="bar-track"><div class="bar-fill zero" style="width:2%"></div></div></div>
+          </div>
+          <p class="bar-footer">58 activas en total</p>
+        </div>
+
+        <!-- Dias de clase -->
+        <div class="card">
+          <div class="panel-title-row"><h3>Días de clase</h3><span>Agosto 2026</span></div>
+          <div class="donut-wrap">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#ddecca" stroke-width="20"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#81d247" stroke-width="20"
+                stroke-dasharray="153 264" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#b3d981" stroke-width="20"
+                stroke-dasharray="82 264" stroke-dashoffset="-153" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#ddecca" stroke-width="19" stroke-dasharray="29 264" stroke-dashoffset="-235" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div style="flex:1;min-width:0;">
+              <div class="legend-row"><span class="dot" style="background:#81d247;"></span><span class="legend-name">2 días</span><span class="legend-count">34</span><span class="legend-pct">58%</span></div>
+              <div class="legend-row"><span class="dot" style="background:#b3d981;"></span><span class="legend-name">3 días</span><span class="legend-count">18</span><span class="legend-pct">31%</span></div>
+              <div class="legend-row"><span class="dot" style="background:#ddecca;border:1.5px solid #b3d981;"></span><span class="legend-name">Libre</span><span class="legend-count">6</span><span class="legend-pct">11%</span></div>
+              <div class="legend-total"><span>Total</span><span>58</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ganancia neta linea -->
+        <div class="card">
+          <p class="panel-title">Ganancia neta — 6 meses</p>
+          <div class="line-chart-wrap">
+            <svg width="100%" height="220" viewBox="0 0 340 220" preserveAspectRatio="none">
+              <line x1="0" y1="150" x2="340" y2="150" stroke="#ddeec8" stroke-dasharray="3 3"/>
+              <polyline points="10,90 65,68 120,110 175,42 230,72 285,10" fill="none" stroke="#81d247" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="90" r="3" fill="#81d247"/>
+              <circle cx="65" cy="68" r="3" fill="#81d247"/>
+              <circle cx="120" cy="110" r="3" fill="#81d247"/>
+              <circle cx="175" cy="42" r="3" fill="#81d247"/>
+              <circle cx="230" cy="72" r="3" fill="#81d247"/>
+              <circle cx="285" cy="10" r="4.5" fill="#81d247" stroke="#fff" stroke-width="2"/>
+              <text x="10" y="210" font-size="9" fill="#727272" font-family="DM Sans">Mar</text>
+              <text x="60" y="210" font-size="9" fill="#727272" font-family="DM Sans">Abr</text>
+              <text x="112" y="210" font-size="9" fill="#727272" font-family="DM Sans">May</text>
+              <text x="168" y="210" font-size="9" fill="#727272" font-family="DM Sans">Jun</text>
+              <text x="222" y="210" font-size="9" fill="#727272" font-family="DM Sans">Jul</text>
+              <text x="276" y="210" font-size="9" fill="#727272" font-family="DM Sans">Ago</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accesos rapidos -->
+      <div>
+        <p class="accesos-title">Accesos rápidos</p>
+        <div class="accesos-grid">
+          <div class="acceso-card">
+            <div class="acceso-icon" style="background:#81d247;color:#1a3a0a;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg></div>
+            <p class="acceso-label">Nueva alumna</p><p class="acceso-desc">Registrar una alumna</p>
+          </div>
+          <div class="acceso-card">
+            <div class="acceso-icon" style="background:#93c5fd;color:#1e3a5f;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+            <p class="acceso-label">Registrar pago</p><p class="acceso-desc">Cargar un cobro</p>
+          </div>
+          <div class="acceso-card">
+            <div class="acceso-icon" style="background:#fca5a5;color:#7f1d1d;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <p class="acceso-label">Ver deudoras</p><p class="acceso-desc">Alumnas con deuda</p>
+          </div>
+          <div class="acceso-card">
+            <div class="acceso-icon" style="background:#c4b5fd;color:#4c1d95;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+            <p class="acceso-label">Cumpleaños</p><p class="acceso-desc">Ver este mes</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

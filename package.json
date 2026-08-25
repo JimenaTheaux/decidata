@@ -1,0 +1,13 @@
+{
+  "name": "decidata-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio deciDATA — portfolio y presentación",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

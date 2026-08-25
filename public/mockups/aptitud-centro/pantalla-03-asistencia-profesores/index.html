@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Aptitud Centro — Asistencia Profesores (mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-page': '#0B2240',
+            'bg-card': '#132C4D',
+            'bg-input': '#0F2545',
+            'border-subtle': '#1D3B60',
+            'accent-cyan': '#2EB9FE',
+            'text-primary': '#FFFFFF',
+            'text-secondary': '#7FA9CF',
+            'text-muted': '#6089AF',
+            'text-on-accent': '#0B2240',
+            estado: {
+              'al-dia-bg': 'rgba(0,230,138,0.15)',
+              'al-dia-text': '#00E68A',
+              'al-dia-bar': '#00E68A',
+              'pendiente-bg': 'rgba(255,162,61,0.15)',
+              'pendiente-text': '#FFA23D',
+              'pendiente-bar': '#FFA23D',
+              'deuda-bg': 'rgba(255,92,92,0.15)',
+              'deuda-text': '#FF5C5C',
+              'deuda-bar': '#FF5C5C',
+              'error-text': '#FF5C5C',
+            },
+            'pin-row-bg': 'rgba(46,185,254,0.06)',
+          },
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html, body { background: #0B2240; min-width: 1280px; }
+    .drawer-scroll { scrollbar-width: thin; scrollbar-color: #1d3b60 transparent; }
+    .drawer-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .drawer-scroll::-webkit-scrollbar-track { background: transparent; }
+    .drawer-scroll::-webkit-scrollbar-thumb { background-color: #1d3b60; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-bg-page font-inter text-text-primary">
+
+  <div class="flex min-h-screen flex-col bg-bg-page">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b border-border-subtle bg-bg-card px-4 md:px-6">
+      <div class="drawer-scroll flex flex-1 items-center gap-2 overflow-x-auto">
+        <img src="../assets/icon-192.png" alt="" class="h-7 w-7 shrink-0 rounded-md" />
+        <span class="shrink-0 font-montserrat text-base font-extrabold tracking-tight text-text-primary md:text-lg">
+          Aptitud Centro
+        </span>
+        <div class="ml-2 flex shrink-0 items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-text-secondary"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+          <div role="group" aria-label="Filtro de sucursal" class="flex flex-wrap items-center gap-2">
+            <button type="button" aria-pressed="true" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-accent-cyan bg-bg-input text-[#8FDBFF]">Todas</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Centro</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Norte</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" aria-label="Cerrar sesión" class="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+      </button>
+    </header>
+
+    <!-- Top nav -->
+    <nav class="sticky top-14 z-30 flex overflow-x-auto border-b border-border-subtle bg-bg-card px-2 md:px-6">
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+        Inicio
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-accent-cyan text-accent-cyan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+        Asistencia
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        Alumnos
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
+        Pagos
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+        Resúmenes
+      </button>
+      <button type="button" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        Configuración
+      </button>
+    </nav>
+
+    <main class="flex-1 px-4 pb-8 pt-4 md:px-6 md:pt-6">
+      <div class="mx-auto flex max-w-4xl flex-col gap-6">
+        <!-- AsistenciaSubnav -->
+        <div class="flex gap-2 overflow-x-auto border-b border-border-subtle">
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-transparent text-text-secondary hover:text-text-primary">Alumnos</button>
+          <button type="button" class="shrink-0 border-b-2 px-3 py-2.5 font-inter text-[13px] font-medium transition-colors border-accent-cyan text-accent-cyan">Profesores</button>
+        </div>
+
+        <div>
+          <h1 class="font-montserrat text-xl font-extrabold text-text-primary">Asistencia Profesores</h1>
+          <p class="mt-1 font-inter text-[13px] text-text-secondary">Registro de entrada y salida del equipo de profesores.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-text-secondary"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+          <div role="group" aria-label="Filtro de sucursal" class="flex flex-wrap items-center gap-2">
+            <button type="button" aria-pressed="true" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-accent-cyan bg-bg-input text-[#8FDBFF]">Todas</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Centro</button>
+            <button type="button" aria-pressed="false" class="rounded-full border px-4 py-1.5 font-montserrat text-[12px] font-bold outline-none transition-colors border-border-subtle text-text-secondary hover:text-text-primary">Sede Norte</button>
+          </div>
+        </div>
+
+        <!-- Roster de tarjetas -->
+        <div class="grid grid-cols-2 gap-2 lg:grid-cols-3 xl:grid-cols-4" id="roster"></div>
+
+        <!-- Tabla de horarios -->
+        <div class="flex flex-col gap-3">
+          <div class="max-w-[280px] flex flex-col gap-1.5">
+            <label class="font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Período</label>
+            <div class="grid grid-cols-2 gap-2">
+              <select class="h-11 w-full rounded-[10px] border border-border-subtle bg-bg-input px-3 font-inter text-base text-text-primary outline-none transition-colors focus:border-accent-cyan focus-visible:ring-2 focus-visible:ring-accent-cyan xl:h-10 xl:text-[13px]">
+                <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+                <option>Mayo</option><option>Junio</option><option>Julio</option><option selected>Agosto</option>
+                <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+              </select>
+              <select class="h-11 w-full rounded-[10px] border border-border-subtle bg-bg-input px-3 font-inter text-base text-text-primary outline-none transition-colors focus:border-accent-cyan focus-visible:ring-2 focus-visible:ring-accent-cyan xl:h-10 xl:text-[13px]">
+                <option>2025</option><option selected>2026</option><option>2027</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-card">
+            <div class="drawer-scroll overflow-x-auto">
+              <table class="min-w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-border-subtle">
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Profesor</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Fecha</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Entrada</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Salida</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Horas</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary">Módulo</th>
+                    <th class="whitespace-nowrap px-3 py-2.5 font-inter text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="horarios-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="static mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-border-subtle bg-bg-page py-3 font-inter text-[11px] text-text-secondary md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:h-8 md:flex-nowrap md:px-4 md:py-0">
+      <img src="../assets/decidata-logo-white.png" alt="deciDATA" class="h-[14px] w-auto opacity-70" />
+      <span>deciDATA</span>
+      <span>© 2026 · Todos los derechos reservados</span>
+    </footer>
+  </div>
+
+  <script>
+    // Datos 100% ficticios — solo para fines de demostración visual.
+    const PROFESORES = [
+      { id: 'pr1', nombre: 'Fernández, Martín', turno: { entrada: '08:15', fecha: '12-08-2026' } },
+      { id: 'pr2', nombre: 'Ibáñez, Carla', turno: null },
+      { id: 'pr3', nombre: 'Suárez, Paula', turno: { entrada: '09:00', fecha: '12-08-2026' } },
+      { id: 'pr4', nombre: 'Gutiérrez, Diego', turno: null },
+      { id: 'pr5', nombre: 'Ramos, Florencia', turno: null },
+      { id: 'pr6', nombre: 'Acosta, Nahuel', turno: { entrada: '07:45', fecha: '12-08-2026' } },
+    ]
+
+    const HORARIOS = [
+      { profesor: 'Fernández, Martín', fecha: '12-08-2026', entrada: '08:15', salida: null, horas: null, modulo: '—' },
+      { profesor: 'Suárez, Paula', fecha: '12-08-2026', entrada: '09:00', salida: null, horas: null, modulo: '3hs' },
+      { profesor: 'Acosta, Nahuel', fecha: '12-08-2026', entrada: '07:45', salida: null, horas: null, modulo: '—' },
+      { profesor: 'Ibáñez, Carla', fecha: '11-08-2026', entrada: '08:00', salida: '12:00', horas: '4,0h', modulo: '2hs' },
+      { profesor: 'Gutiérrez, Diego', fecha: '11-08-2026', entrada: '14:00', salida: '17:00', horas: '3,0h', modulo: '3hs' },
+      { profesor: 'Ramos, Florencia', fecha: '10-08-2026', entrada: '08:30', salida: '11:30', horas: '3,0h', modulo: '—' },
+      { profesor: 'Fernández, Martín', fecha: '10-08-2026', entrada: '08:00', salida: '12:00', horas: '4,0h', modulo: '—' },
+      { profesor: 'Suárez, Paula', fecha: '09-08-2026', entrada: '09:00', salida: '13:00', horas: '4,0h', modulo: '3hs' },
+      { profesor: 'Ibáñez, Carla', fecha: '08-08-2026', entrada: '08:00', salida: '12:00', horas: '4,0h', modulo: '2hs' },
+      { profesor: 'Acosta, Nahuel', fecha: '07-08-2026', entrada: '07:45', salida: '11:45', horas: '4,0h', modulo: '—' },
+    ]
+
+    const LOGIN_ICON = '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" />'
+    const LOGOUT_ICON = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />'
+    const EDIT_ICON = '<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />'
+    const TRASH_ICON = '<polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" />'
+
+    function renderRoster() {
+      const roster = document.getElementById('roster')
+      roster.innerHTML = ''
+      PROFESORES.forEach((p) => {
+        const enTurno = Boolean(p.turno)
+        const card = document.createElement('div')
+        card.className = 'flex flex-col gap-2 rounded-xl border border-border-subtle bg-bg-card p-3'
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-montserrat text-[13px] font-bold text-text-primary">${p.nombre}</p>
+            ${
+              enTurno
+                ? `<span class="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-estado-al-dia-bar px-2 py-0.5 font-inter text-[10px] font-semibold text-text-on-accent"><span class="text-[7px] leading-none">●</span>En turno</span>`
+                : `<span class="inline-flex w-fit shrink-0 items-center rounded-full border border-border-subtle px-2 py-0.5 font-inter text-[10px] font-semibold text-text-secondary">Sin turno abierto</span>`
+            }
+          </div>
+          ${
+            enTurno
+              ? `<p class="font-inter text-[11px] text-text-secondary">Entrada: ${p.turno.entrada} (${p.turno.fecha})</p>`
+              : `<div class="flex gap-1.5">
+                  <button type="button" class="h-6 flex-1 rounded-md border font-inter text-[10px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent-cyan border-border-subtle text-text-secondary">Mod 2hs</button>
+                  <button type="button" class="h-6 flex-1 rounded-md border font-inter text-[10px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent-cyan border-border-subtle text-text-secondary">Mod 3hs</button>
+                </div>`
+          }
+          <button type="button" class="flex h-7 items-center justify-center gap-1 rounded-lg border border-accent-cyan font-montserrat text-[11px] font-bold text-accent-cyan outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-accent-cyan">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${enTurno ? LOGOUT_ICON : LOGIN_ICON}</svg>
+            ${enTurno ? 'Registrar salida' : 'Registrar entrada'}
+          </button>`
+        roster.appendChild(card)
+      })
+    }
+
+    function renderHorarios() {
+      const tbody = document.getElementById('horarios-body')
+      tbody.innerHTML = ''
+      HORARIOS.forEach((h) => {
+        const tr = document.createElement('tr')
+        tr.className = 'border-b border-border-subtle last:border-b-0'
+        tr.innerHTML = `
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.profesor}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.fecha}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.entrada}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.salida ?? 'En curso'}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.horas ?? '—'}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary">${h.modulo}</td>
+          <td class="whitespace-nowrap px-3 py-3 font-inter text-[13px] text-text-primary text-right">
+            <div class="flex items-center justify-end gap-3">
+              <button type="button" aria-label="Editar horario de ${h.profesor}" class="text-text-secondary hover:text-text-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${EDIT_ICON}</svg>
+              </button>
+              <button type="button" aria-label="Eliminar horario de ${h.profesor}" class="text-estado-error-text hover:opacity-80">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TRASH_ICON}</svg>
+              </button>
+            </div>
+          </td>`
+        tbody.appendChild(tr)
+      })
+    }
+
+    renderRoster()
+    renderHorarios()
+  </script>
+</body>
+</html>

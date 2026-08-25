@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tropa Gym — Pagos (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,300,0..1&display=swap"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: '#0d160b',
+          foreground: '#dbe6d3',
+          surface: '#0d160b',
+          'surface-container-lowest': '#081006',
+          'surface-container-low': '#151e12',
+          'surface-container': '#192216',
+          'surface-container-high': '#232c20',
+          'surface-container-highest': '#2e372a',
+          'surface-variant': '#2e372a',
+          'on-surface': '#dbe6d3',
+          'on-surface-variant': '#bbcbb2',
+          outline: '#86957e',
+          'outline-variant': '#3d4b37',
+          'primary-fixed': '#77ff62',
+          'primary-fixed-dim': '#40e432',
+          primary: '#40e432',
+          error: '#ffb4ab',
+        },
+        fontFamily: {
+          anton: ['Anton', 'sans-serif'],
+          oswald: ['Oswald', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+        },
+        borderRadius: { card: '16px' },
+        maxWidth: { 'container-max': '1440px' },
+        spacing: { gutter: '24px' },
+      },
+    },
+  }
+</script>
+<style>
+  html, body { background: #0d160b; }
+  body { font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+    text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal;
+    direction: ltr; -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0.35, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+</head>
+<body class="bg-background text-foreground">
+
+<header class="fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between border-b border-outline-variant bg-surface/80 px-gutter backdrop-blur-md">
+  <div class="flex items-center gap-8">
+    <img src="logo.png" alt="Tropa Gym" class="h-10 w-auto" />
+    <nav class="hidden items-center gap-6 md:flex">
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Dashboard</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Alumnos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-primary">Pagos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Asistencia</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Asist. Profesores</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Cargos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Egresos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Configuración</a>
+    </nav>
+  </div>
+  <button type="button" class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface">
+    <span class="hidden font-inter text-sm sm:inline">Jimena T.</span>
+    <span class="material-symbols-outlined">logout</span>
+  </button>
+</header>
+
+<main class="mx-auto max-w-container-max px-gutter pb-16 pt-24">
+
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="font-oswald text-2xl font-bold uppercase tracking-[0.02em] text-on-surface">Pagos</h1>
+    <button type="button" onclick="abrirDrawerNuevo()" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-primary text-[#06210a] hover:bg-primary-fixed">
+      <span class="material-symbols-outlined !text-[16px]">add</span>
+      Registrar pago
+    </button>
+  </div>
+
+  <div class="mt-8">
+    <h2 class="mb-3 font-oswald text-base font-bold uppercase tracking-[0.02em] text-on-surface">Historial de pagos</h2>
+
+    <div class="mb-4 flex flex-wrap items-end gap-4">
+      <div class="w-full sm:w-72 flex flex-col gap-1.5">
+        <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Buscar alumno</label>
+        <input id="filtro-nombre" type="text" placeholder="Nombre o apellido…" oninput="aplicarFiltros()" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary" />
+      </div>
+      <div class="flex items-end gap-2">
+        <div class="flex flex-col gap-1.5">
+          <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Período</label>
+          <select id="filtro-periodo" onchange="aplicarFiltros()" class="w-[220px] rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary">
+            <option value="">Todos los períodos</option>
+            <option value="2026-08">agosto de 2026</option>
+            <option value="2026-07">julio de 2026</option>
+            <option value="2026-06">junio de 2026</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-card border border-outline-variant">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="bg-surface-container-high/50">
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Fecha</th>
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Alumno</th>
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Tipo de pago</th>
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Método de pago</th>
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Monto</th>
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Estado</th>
+            <th class="px-4 py-3 text-right font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-pagos"></tbody>
+      </table>
+    </div>
+
+    <p id="sin-resultados-pagos" class="hidden py-6 text-center font-inter text-sm text-on-surface-variant">No hay pagos que coincidan con el filtro.</p>
+
+    <div class="mt-3 flex items-center justify-end gap-3">
+      <span id="pagina-info" class="font-inter text-xs text-on-surface-variant"></span>
+      <button type="button" onclick="cambiarPagina(-1)" aria-label="Página anterior" class="text-on-surface-variant hover:text-primary disabled:opacity-30" id="btn-pag-prev">
+        <span class="material-symbols-outlined !text-[20px]">chevron_left</span>
+      </button>
+      <button type="button" onclick="cambiarPagina(1)" aria-label="Página siguiente" class="text-on-surface-variant hover:text-primary disabled:opacity-30" id="btn-pag-next">
+        <span class="material-symbols-outlined !text-[20px]">chevron_right</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Drawer -->
+<div id="drawer-overlay" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/60" onclick="cerrarDrawer()"></div>
+  <div role="dialog" aria-modal="true" class="absolute inset-x-0 bottom-0 flex max-h-[90vh] w-full flex-col rounded-t-card border-t border-outline-variant bg-surface-container lg:inset-x-auto lg:inset-y-0 lg:left-1/2 lg:top-1/2 lg:bottom-auto lg:h-auto lg:max-h-[85vh] lg:w-[720px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-[20px] lg:border">
+    <div class="flex items-center justify-between border-b border-outline-variant px-6 py-4">
+      <h2 id="drawer-titulo" class="font-oswald text-lg font-bold uppercase tracking-[0.02em] text-on-surface">Editar pago</h2>
+      <button type="button" onclick="cerrarDrawer()" aria-label="Cerrar" class="text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-4">
+      <!-- Vista: buscador (registrar pago nuevo) -->
+      <div id="drawer-buscador" class="hidden flex-col gap-2">
+        <input id="drawer-buscar-input" type="text" placeholder="Buscar por DNI, nombre o apellido…" oninput="buscarEnDrawer(this.value)" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary" />
+        <div id="drawer-buscar-resultados" class="flex flex-col overflow-hidden rounded-lg border border-outline-variant"></div>
+      </div>
+
+      <!-- Vista: form de pago -->
+      <div id="drawer-form" class="hidden flex-col gap-4">
+        <div class="flex flex-col gap-4 rounded-card border border-outline-variant bg-surface-container p-5">
+          <div class="flex items-center justify-between">
+            <p id="drawer-alumno-nombre" class="font-oswald text-lg font-bold uppercase text-on-surface"></p>
+            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-inter text-xs font-medium" style="border-color:#40e432;color:#40e432">
+              <span class="material-symbols-outlined !text-[14px]">check_circle</span>Activo
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Disciplina</label>
+              <select id="drawer-disciplina" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary">
+                <option>Boxeo</option><option>Muay Thai</option><option>Funcional</option><option>Jiu Jitsu</option><option>MMA</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Combo</label>
+              <select id="drawer-combo" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary">
+                <option>3 veces por semana</option><option>2 veces por semana</option><option>Libre</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Período</label>
+              <div class="flex w-[220px] items-center justify-between gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface">
+                <span id="drawer-periodo" class="capitalize">agosto de 2026</span>
+                <span class="material-symbols-outlined !text-[18px] text-on-surface-variant">calendar_month</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Descuento / Recargo (opcional)</label>
+              <select class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary">
+                <option>Sin ajuste</option><option>-10% Convenio</option><option>+5% Recargo mora</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Tipo de cuota</span>
+            <div class="inline-flex flex-wrap gap-2">
+              <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-surface-container-high text-primary">Cuota completa</button>
+              <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface-variant hover:bg-surface-container-high">Media cuota</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-start gap-6 border-t border-outline-variant pt-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Precio calculado</span>
+              <span id="drawer-precio-calc" class="font-inter text-sm text-on-surface-variant">$42.000</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Monto pagado</label>
+              <div class="flex w-fit min-w-[200px] items-center gap-1 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 focus-within:border-primary">
+                <span class="font-inter text-sm text-on-surface-variant">$</span>
+                <input id="drawer-monto" type="number" class="w-full bg-transparent text-right font-inter text-sm text-on-surface outline-none" value="42000" />
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Método de pago</span>
+              <div class="inline-flex flex-wrap gap-2">
+                <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-surface-container-high text-primary">Efectivo</button>
+                <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface-variant hover:bg-surface-container-high">Transferencia</button>
+                <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface-variant hover:bg-surface-container-high">Combinado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 border-t border-outline-variant px-6 py-4">
+      <button type="button" onclick="cerrarDrawer()" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface hover:bg-surface-container-high">Cancelar</button>
+      <button type="button" onclick="cerrarDrawer()" id="drawer-btn-guardar" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-primary text-[#06210a] hover:bg-primary-fixed">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ALUMNOS_BUSCADOR = [
+    { nombre: 'Sofía', apellido: 'Ledesma', dni: '00.000.008' },
+    { nombre: 'Bruno', apellido: 'Cabrera', dni: '00.000.009' },
+    { nombre: 'Agustina', apellido: 'Molina', dni: '00.000.010' },
+    { nombre: 'Iván', apellido: 'Paredes', dni: '00.000.011' },
+  ]
+
+  const ESTADO_CFG = {
+    pagado: { color: '#40e432', icon: 'check_circle', label: 'Pagado' },
+    parcial: { color: '#3d4b37', icon: 'donut_small', label: 'Parcial' },
+    pendiente: { color: '#3d4b37', icon: 'schedule', label: 'Pendiente' },
+  }
+  const TIPO_LABEL = { individual: 'Individual', familiar: 'Familiar', adelantado: 'Adelantado' }
+  const METODO_LABEL = { efectivo: 'Efectivo', transferencia: 'Transferencia', combinado: 'Combinado' }
+
+  const PAGOS = [
+    { id:1, fecha:'2026-08-11', alumno:'Sofía Ledesma', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:42000, estado:'pagado' },
+    { id:2, fecha:'2026-08-11', alumno:'Bruno Cabrera', periodo:'2026-08', tipo:'individual', metodo:'transferencia', monto:38000, estado:'pagado' },
+    { id:3, fecha:'2026-08-10', alumno:'Agustina Molina', periodo:'2026-08', tipo:'familiar', metodo:'combinado', monto:82000, estado:'pagado' },
+    { id:4, fecha:'2026-08-10', alumno:'Iván Paredes', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:20000, estado:'parcial' },
+    { id:5, fecha:'2026-08-09', alumno:'Julieta Rojas', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:45000, estado:'pagado' },
+    { id:6, fecha:'2026-08-09', alumno:'Matías Ríos', periodo:'2026-08', tipo:'adelantado', metodo:'transferencia', monto:126000, estado:'pagado' },
+    { id:7, fecha:'2026-08-08', alumno:'Micaela Duarte', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:15000, estado:'parcial' },
+    { id:8, fecha:'2026-08-08', alumno:'Federico Vega', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:41000, estado:'pagado' },
+    { id:9, fecha:'2026-08-07', alumno:'Lucas Fernández', periodo:'2026-08', tipo:'individual', metodo:'transferencia', monto:42000, estado:'pagado' },
+    { id:10, fecha:'2026-08-07', alumno:'Martina Gómez', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:0, estado:'pendiente' },
+    { id:11, fecha:'2026-08-06', alumno:'Franco Ibarra', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:12, fecha:'2026-08-06', alumno:'Camila Rodríguez', periodo:'2026-08', tipo:'familiar', metodo:'combinado', monto:95000, estado:'pagado' },
+    { id:13, fecha:'2026-08-05', alumno:'Nicolás Suárez', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:0, estado:'pendiente' },
+    { id:14, fecha:'2026-08-05', alumno:'Valentina Acosta', periodo:'2026-08', tipo:'individual', metodo:'transferencia', monto:44000, estado:'pagado' },
+    { id:15, fecha:'2026-08-04', alumno:'Tomás Herrera', periodo:'2026-08', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:16, fecha:'2026-08-04', alumno:'Sofía Ledesma', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:40000, estado:'pagado' },
+    { id:17, fecha:'2026-08-03', alumno:'Bruno Cabrera', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:18, fecha:'2026-08-03', alumno:'Agustina Molina', periodo:'2026-07', tipo:'familiar', metodo:'transferencia', monto:80000, estado:'pagado' },
+    { id:19, fecha:'2026-08-02', alumno:'Iván Paredes', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:42000, estado:'pagado' },
+    { id:20, fecha:'2026-08-01', alumno:'Julieta Rojas', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:45000, estado:'pagado' },
+    { id:21, fecha:'2026-07-30', alumno:'Matías Ríos', periodo:'2026-07', tipo:'adelantado', metodo:'transferencia', monto:120000, estado:'pagado' },
+    { id:22, fecha:'2026-07-28', alumno:'Micaela Duarte', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:40000, estado:'pagado' },
+    { id:23, fecha:'2026-07-25', alumno:'Federico Vega', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:24, fecha:'2026-07-22', alumno:'Lucas Fernández', periodo:'2026-07', tipo:'individual', metodo:'transferencia', monto:42000, estado:'pagado' },
+    { id:25, fecha:'2026-07-20', alumno:'Martina Gómez', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:42000, estado:'pagado' },
+    { id:26, fecha:'2026-07-18', alumno:'Franco Ibarra', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:27, fecha:'2026-07-15', alumno:'Camila Rodríguez', periodo:'2026-07', tipo:'familiar', metodo:'combinado', monto:90000, estado:'pagado' },
+    { id:28, fecha:'2026-07-12', alumno:'Nicolás Suárez', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:29, fecha:'2026-07-10', alumno:'Valentina Acosta', periodo:'2026-07', tipo:'individual', metodo:'transferencia', monto:44000, estado:'pagado' },
+    { id:30, fecha:'2026-07-08', alumno:'Tomás Herrera', periodo:'2026-07', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:31, fecha:'2026-06-28', alumno:'Sofía Ledesma', periodo:'2026-06', tipo:'individual', metodo:'efectivo', monto:38000, estado:'pagado' },
+    { id:32, fecha:'2026-06-22', alumno:'Bruno Cabrera', periodo:'2026-06', tipo:'individual', metodo:'efectivo', monto:36000, estado:'pagado' },
+    { id:33, fecha:'2026-06-15', alumno:'Agustina Molina', periodo:'2026-06', tipo:'familiar', metodo:'transferencia', monto:78000, estado:'pagado' },
+    { id:34, fecha:'2026-06-10', alumno:'Iván Paredes', periodo:'2026-06', tipo:'individual', metodo:'efectivo', monto:40000, estado:'pagado' },
+  ]
+
+  const PAGE_SIZE = 15
+  let pagina = 0
+  let completarAbiertoId = null
+
+  function formatFecha(iso) {
+    const [y, m, d] = iso.split('-')
+    return `${d}/${m}/${y}`
+  }
+
+  function filasFiltradas() {
+    const nombre = document.getElementById('filtro-nombre').value.trim().toLowerCase()
+    const periodo = document.getElementById('filtro-periodo').value
+    return PAGOS.filter(p =>
+      (!nombre || p.alumno.toLowerCase().includes(nombre)) &&
+      (!periodo || p.periodo === periodo)
+    )
+  }
+
+  function renderTabla() {
+    const filas = filasFiltradas()
+    const totalPaginas = Math.max(1, Math.ceil(filas.length / PAGE_SIZE))
+    if (pagina >= totalPaginas) pagina = totalPaginas - 1
+    const desde = pagina * PAGE_SIZE
+    const pagFilas = filas.slice(desde, desde + PAGE_SIZE)
+
+    const tbody = document.getElementById('tbody-pagos')
+    tbody.innerHTML = ''
+
+    document.getElementById('sin-resultados-pagos').classList.toggle('hidden', filas.length !== 0)
+    document.getElementById('pagina-info').textContent = `Página ${pagina + 1} de ${totalPaginas}`
+    document.getElementById('btn-pag-prev').disabled = pagina === 0
+    document.getElementById('btn-pag-next').disabled = pagina + 1 >= totalPaginas
+
+    pagFilas.forEach(p => {
+      const tr = document.createElement('tr')
+      tr.className = 'border-t border-outline-variant align-top'
+      const cfg = ESTADO_CFG[p.estado]
+      tr.innerHTML = `
+        <td class="whitespace-nowrap px-4 py-3 font-inter text-sm text-on-surface-variant">${formatFecha(p.fecha)}</td>
+        <td class="px-4 py-3 font-inter text-sm text-on-surface">${p.alumno}<span class="text-on-surface-variant"> — ${p.periodo}</span></td>
+        <td class="px-4 py-3 font-inter text-sm text-on-surface">${TIPO_LABEL[p.tipo]}</td>
+        <td class="px-4 py-3 font-inter text-sm text-on-surface">${METODO_LABEL[p.metodo]}</td>
+        <td class="whitespace-nowrap px-4 py-3 font-oswald text-sm font-bold text-on-surface">$${p.monto.toLocaleString('es-AR')}</td>
+        <td class="px-4 py-3">
+          <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-inter text-xs font-medium" style="border-color:${cfg.color};color:${p.estado === 'pagado' ? cfg.color : '#bbcbb2'}">
+            <span class="material-symbols-outlined !text-[14px]">${cfg.icon}</span>${cfg.label}
+          </span>
+        </td>
+        <td class="px-4 py-3">
+          <div class="flex items-center justify-end gap-3">
+            ${p.estado === 'parcial' ? `<button type="button" onclick="toggleCompletar(${p.id})" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-surface-container-high text-primary hover:bg-surface-container-highest">Completar pago</button>` : ''}
+            <button type="button" onclick="abrirDrawerEditar(${p.id})" aria-label="Editar pago" class="text-on-surface-variant hover:text-primary">
+              <span class="material-symbols-outlined !text-[18px]">edit</span>
+            </button>
+          </div>
+        </td>
+      `
+      tbody.appendChild(tr)
+
+      if (completarAbiertoId === p.id) {
+        const trExp = document.createElement('tr')
+        trExp.className = 'border-t border-outline-variant bg-surface-container-low'
+        const yaPagado = p.monto
+        const total = p.monto + 22000
+        trExp.innerHTML = `
+          <td colspan="7" class="px-4 py-3">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/50 pb-3 font-inter text-sm">
+                <span class="text-on-surface-variant">Ya pagado: $${yaPagado.toLocaleString('es-AR')} de $${total.toLocaleString('es-AR')}</span>
+                <span class="font-medium text-on-surface">Saldo pendiente: $${(total - yaPagado).toLocaleString('es-AR')}</span>
+              </div>
+              <div class="flex flex-wrap items-start gap-6">
+                <div class="flex flex-col gap-1.5">
+                  <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Cuánto se paga ahora</label>
+                  <div class="flex w-fit min-w-[200px] items-center gap-1 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 focus-within:border-primary">
+                    <span class="font-inter text-sm text-on-surface-variant">$</span>
+                    <input id="completar-monto-${p.id}" type="number" oninput="actualizarProyeccion(${p.id}, ${total})" class="w-full bg-transparent text-right font-inter text-sm text-on-surface outline-none" placeholder="0" />
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Método de pago</span>
+                  <div class="inline-flex flex-wrap gap-2">
+                    <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-surface-container-high text-primary">Efectivo</button>
+                    <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface-variant hover:bg-surface-container-high">Transferencia</button>
+                    <button type="button" class="rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface-variant hover:bg-surface-container-high">Combinado</button>
+                  </div>
+                </div>
+              </div>
+              <p id="completar-proyeccion-${p.id}" class="font-inter text-xs text-on-surface-variant"></p>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleCompletar(${p.id})" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface hover:bg-surface-container-high">Cancelar</button>
+                <button type="button" onclick="toggleCompletar(${p.id})" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-primary text-[#06210a] hover:bg-primary-fixed">Registrar pago</button>
+              </div>
+            </div>
+          </td>
+        `
+        tbody.appendChild(trExp)
+      }
+    })
+  }
+
+  function actualizarProyeccion(id, total) {
+    const input = document.getElementById(`completar-monto-${id}`)
+    const p = PAGOS.find(x => x.id === id)
+    const monto = Number(input.value) || 0
+    const el = document.getElementById(`completar-proyeccion-${id}`)
+    const totalProyectado = p.monto + monto
+    if (monto <= 0) { el.textContent = ''; return }
+    if (totalProyectado >= total) {
+      el.className = 'font-inter text-xs text-primary'
+      el.textContent = totalProyectado > total
+        ? `Queda pagado — sobrepago de $${(totalProyectado - total).toLocaleString('es-AR')} (saldo a favor).`
+        : 'Queda pagado — completa el cargo.'
+    } else {
+      el.className = 'font-inter text-xs text-on-surface-variant'
+      el.textContent = `Sigue parcial — quedarán $${(total - totalProyectado).toLocaleString('es-AR')} pendientes.`
+    }
+  }
+
+  function toggleCompletar(id) {
+    completarAbiertoId = completarAbiertoId === id ? null : id
+    renderTabla()
+  }
+
+  function aplicarFiltros() {
+    pagina = 0
+    renderTabla()
+  }
+
+  function cambiarPagina(delta) {
+    pagina += delta
+    renderTabla()
+  }
+
+  function abrirDrawerEditar(id) {
+    const p = PAGOS.find(x => x.id === id)
+    document.getElementById('drawer-titulo').textContent = 'Editar pago'
+    document.getElementById('drawer-buscador').classList.add('hidden')
+    document.getElementById('drawer-buscador').classList.remove('flex')
+    document.getElementById('drawer-form').classList.remove('hidden')
+    document.getElementById('drawer-form').classList.add('flex')
+    document.getElementById('drawer-alumno-nombre').textContent = p.alumno
+    document.getElementById('drawer-precio-calc').textContent = `$${p.monto.toLocaleString('es-AR')}`
+    document.getElementById('drawer-monto').value = p.monto
+    document.getElementById('drawer-btn-guardar').textContent = 'Guardar cambios'
+    document.getElementById('drawer-overlay').classList.remove('hidden')
+  }
+
+  function abrirDrawerNuevo() {
+    document.getElementById('drawer-titulo').textContent = 'Registrar pago'
+    document.getElementById('drawer-form').classList.add('hidden')
+    document.getElementById('drawer-form').classList.remove('flex')
+    document.getElementById('drawer-buscador').classList.remove('hidden')
+    document.getElementById('drawer-buscador').classList.add('flex')
+    document.getElementById('drawer-buscar-input').value = ''
+    document.getElementById('drawer-buscar-resultados').innerHTML = ''
+    document.getElementById('drawer-btn-guardar').textContent = 'Registrar pago'
+    document.getElementById('drawer-overlay').classList.remove('hidden')
+  }
+
+  function buscarEnDrawer(term) {
+    const t = term.trim().toLowerCase()
+    const cont = document.getElementById('drawer-buscar-resultados')
+    cont.innerHTML = ''
+    if (t.length < 2) return
+    const matches = ALUMNOS_BUSCADOR.filter(a => a.nombre.toLowerCase().includes(t) || a.apellido.toLowerCase().includes(t) || a.dni.includes(t))
+    matches.forEach(a => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'flex items-center justify-between gap-2 border-b border-outline-variant bg-surface-container-low px-3 py-2 text-left last:border-b-0 hover:bg-surface-container-high'
+      btn.innerHTML = `<span class="font-inter text-sm text-on-surface">${a.nombre} ${a.apellido} <span class="text-on-surface-variant">— DNI ${a.dni}</span></span>
+        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-inter text-xs font-medium" style="border-color:#40e432;color:#40e432"><span class="material-symbols-outlined !text-[14px]">check_circle</span>Activo</span>`
+      btn.onclick = () => {
+        document.getElementById('drawer-buscador').classList.add('hidden')
+        document.getElementById('drawer-buscador').classList.remove('flex')
+        document.getElementById('drawer-form').classList.remove('hidden')
+        document.getElementById('drawer-form').classList.add('flex')
+        document.getElementById('drawer-alumno-nombre').textContent = `${a.nombre} ${a.apellido}`
+        document.getElementById('drawer-precio-calc').textContent = '$42.000'
+        document.getElementById('drawer-monto').value = 42000
+      }
+      cont.appendChild(btn)
+    })
+  }
+
+  function cerrarDrawer() {
+    document.getElementById('drawer-overlay').classList.add('hidden')
+  }
+
+  renderTabla()
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex, nofollow">
+<title>Limpimax Gestión — Form de pedido (mockup)</title>
+<link rel="stylesheet" href="../shared/mockup.css">
+<style>
+  .i { display: inline-flex; flex-shrink: 0; }
+  .bg-dimmed { filter: saturate(0.9); pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+
+<div class="app-shell bg-dimmed">
+  <header class="navbar">
+    <div class="navbar-brand">
+      <img src="../shared/img/logo-mark.png" alt="Limpimax">
+      <span>Limpimax</span>
+    </div>
+    <nav class="navbar-nav">
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a class="navbar-link active">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        Pedidos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Clientes
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        Productos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h11l5 5v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>
+        Egresos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Usuarios
+      </a>
+    </nav>
+    <div class="navbar-user">
+      <div class="navbar-avatar">MD</div>
+      <span class="navbar-username">Mockup Demo</span>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <div class="app-content">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h1 class="section-title">Pedidos</h1>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary">Imprimir</button>
+          <button class="btn btn-primary">Nuevo pedido</button>
+        </div>
+      </div>
+      <div class="card-panel">
+        <table class="pedidos-table">
+          <thead><tr><th>N° Pedido</th><th>Cliente</th><th>Fecha prod.</th><th>Estado</th><th class="right">Total</th><th class="right">Acciones</th></tr></thead>
+          <tbody id="tbodyBg"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Drawer: Nuevo pedido (abierto) ─────────────────────────────────────── -->
+<div class="drawer-overlay">
+  <div class="drawer-dialog" style="width:680px;">
+    <div class="drawer-header">
+      <span class="drawer-title">Nuevo pedido</span>
+      <a href="../pantalla-01-pedidos/index.html" class="drawer-close" title="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </a>
+    </div>
+
+    <div class="drawer-body">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- Cliente -->
+        <div>
+          <div class="sec-label"><span class="txt">Cliente</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#F4F6F8;border-radius:8px;border:0.5px solid #D1D5DB;">
+            <div>
+              <p style="margin:0;font-weight:500;font-size:13px;color:#1A2B3C;">Ferretería El Progreso</p>
+              <p style="margin:0;font-size:11px;color:#4A5568;">minorista · Av. San Martín 1450, San Miguel</p>
+            </div>
+            <button type="button" style="background:none;border:none;cursor:pointer;color:#1B9ED6;font-size:11px;font-weight:600;padding:4px 8px;">Cambiar</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Tipo precio + Fecha -->
+        <div class="form-grid-2">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#4A5568;">Tipo de precio</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" style="flex:1;height:34px;padding:0 12px;border-radius:8px;border:0.5px solid #0D5C8A;background:#0D5C8A;color:#fff;font-size:12px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;">Min.</button>
+              <button type="button" style="flex:1;height:34px;padding:0 12px;border-radius:8px;border:0.5px solid #D1D5DB;background:#fff;color:#4A5568;font-size:12px;cursor:pointer;font-family:Inter,sans-serif;">May.</button>
+            </div>
+          </div>
+          <label class="form-label">
+            <input class="fi-input" value="2026-08-14" readonly>
+            <span class="flabel">Fecha de producción *</span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Productos -->
+        <div>
+          <div class="sec-label"><span class="txt">Productos</span><span class="badge-count">2 ítems</span></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <div style="background:#F9FAFB;border:0.5px solid #D1D5DB;border-radius:8px;padding:8px 12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-weight:500;font-size:12px;color:#1A2B3C;flex:1;">Detergente concentrado · Floral · 5L</span>
+                <span style="font-size:9px;font-weight:700;background:#FFF3E0;color:#E65100;padding:1px 5px;border-radius:99px;">BIDÓN NUEVO</span>
+                <span style="font-size:13px;font-weight:500;color:#0D5C8A;">$58.800,00</span>
+                <button type="button" style="background:none;border:none;cursor:pointer;color:#D1D5DB;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div style="font-size:10px;color:#4A5568;margin-top:2px;">x6 · $9.800,00 c/u</div>
+            </div>
+
+            <div style="background:#F9FAFB;border:0.5px solid #D1D5DB;border-radius:8px;padding:8px 12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-weight:500;font-size:12px;color:#1A2B3C;flex:1;">Suavizante para ropa · Lavanda · 1L</span>
+                <span style="font-size:13px;font-weight:500;color:#0D5C8A;">$38.400,00</span>
+                <button type="button" style="background:none;border:none;cursor:pointer;color:#D1D5DB;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div style="font-size:10px;color:#4A5568;margin-top:2px;">x12 · $3.200,00 c/u</div>
+            </div>
+          </div>
+
+          <!-- Mini-form: agregar ítem (orden: producto → presentación → fragancia) -->
+          <div style="background:#F9FAFB;border:0.5px solid #F0F0F0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:10px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.06em;">Nuevo ítem</span>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 12px;background:#E8F4FF;border-radius:8px;border:0.5px solid #1B9ED6;min-height:40px;">
+              <span style="font-size:13px;font-weight:500;color:#1A2B3C;">Limpiador de pisos</span>
+              <button type="button" style="background:none;border:none;cursor:pointer;color:#1B9ED6;font-size:11px;font-weight:600;">Cambiar</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" style="height:34px;padding:0 16px;border-radius:99px;border:0.5px solid #D1D5DB;background:#fff;color:#4A5568;font-size:12px;font-family:Inter,sans-serif;">1L</button>
+              <button type="button" style="height:34px;padding:0 16px;border-radius:99px;border:0.5px solid #0D5C8A;background:#0D5C8A;color:#fff;font-size:12px;font-weight:500;font-family:Inter,sans-serif;">5L</button>
+              <button type="button" style="height:34px;padding:0 16px;border-radius:99px;border:0.5px solid #D1D5DB;background:#fff;color:#4A5568;font-size:12px;font-family:Inter,sans-serif;">20L</button>
+            </div>
+
+            <div style="position:relative;">
+              <button type="button" class="fi-input" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:0.5px solid #D1D5DB;border-radius:8px;background:#fff;font-family:Inter,sans-serif;color:#1A2B3C;font-size:13px;box-sizing:border-box;">
+                <span>Cítrico</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <label class="form-label">
+                <input class="fi-input" value="4" readonly>
+                <span class="flabel">Cantidad</span>
+              </label>
+              <label class="form-label">
+                <input class="fi-input" value="8500" readonly>
+                <span class="flabel">Precio unitario</span>
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:13px;color:#1A2B3C;">Bidón nuevo</span>
+              <button type="button" style="width:36px;height:20px;border-radius:99px;background:#D1D5DB;border:none;position:relative;flex-shrink:0;">
+                <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,0.2);display:block;"></span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="justify-content:center;">+ Agregar ítem</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Dirección de entrega -->
+        <label class="form-label">
+          <input class="fi-input" style="width:100%;" value="Av. San Martín 1450, San Miguel" readonly>
+          <span class="flabel">Dirección de entrega</span>
+        </label>
+
+        <!-- Notas -->
+        <div class="form-grid-2">
+          <label class="form-label">
+            <textarea class="fi-textarea" readonly>Entregar en horario de tarde, portón verde.</textarea>
+            <span class="flabel">Notas de producción</span>
+          </label>
+          <label class="form-label">
+            <textarea class="fi-textarea" readonly>Cliente pidió factura A.</textarea>
+            <span class="flabel">Notas internas</span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Costos -->
+        <div class="form-grid-2">
+          <label class="form-label">
+            <input class="fi-input" value="0" readonly>
+            <span class="flabel">Costo de envío</span>
+          </label>
+          <label class="form-label">
+            <input class="fi-input" value="1800" readonly>
+            <span class="flabel">Costo de bidones</span>
+          </label>
+        </div>
+
+        <!-- Totales -->
+        <div class="totales-box">
+          <span class="tot-label">Subtotal productos</span><span class="tot-value">$97.200,00</span>
+          <span class="tot-label">Envío</span><span class="tot-value">$0,00</span>
+          <span class="tot-label">Bidones</span><span class="tot-value">$1.800,00</span>
+          <div style="grid-column:1/-1;height:1px;background:#F4F6F8;"></div>
+          <span class="tot-total-label" style="align-self:center;">Total</span>
+          <span class="tot-total-value" style="align-self:center;text-align:right;">$99.000,00</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-primary" style="flex:1;justify-content:center;height:36px;">✓ Confirmar pedido → Producción</button>
+      <button type="button" style="flex:none;background:transparent;color:#0D5C8A;border:0.5px solid #0D5C8A;border-radius:10px;height:36px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;">Guardar borrador</button>
+    </div>
+  </div>
+</div>
+
+<span class="demo-badge">MOCKUP · datos ficticios</span>
+
+<script>
+const PEDIDOS = [
+  { numero: 202, cliente: 'Ferretería El Progreso',    dir: 'Av. San Martín 1450, San Miguel',   tipo: 'minorista', fecha: '12 ago', estado: 'confirmado',      badge: 'Confirmado',      total: '$18.450,00' },
+  { numero: 201, cliente: 'Distribuidora Norte SRL',    dir: 'Ruta 8 km 43, Pilar',                tipo: 'mayorista',  fecha: '12 ago', estado: 'en_produccion',   badge: 'En producción',   total: '$96.200,00' },
+  { numero: 200, cliente: 'Lavadero AutoBrillo',        dir: 'Mitre 890, José C. Paz',             tipo: 'mayorista',  fecha: '11 ago', estado: 'listo_reparto',   badge: 'Listo para reparto', total: '$54.300,00' },
+  { numero: 199, cliente: 'Kiosco Doña Elena',          dir: 'Belgrano 220, Moreno',                tipo: 'minorista', fecha: '12 ago', estado: 'en_reparto',      badge: 'En reparto',      total: '$12.300,00' },
+  { numero: 198, cliente: 'Hotel Las Palmeras',         dir: 'Sarmiento 77, Luján',                 tipo: 'mayorista',  fecha: '10 ago', estado: 'cerrado',         badge: 'Cerrado',         total: '$143.000,00' },
+];
+document.getElementById('tbodyBg').innerHTML = PEDIDOS.map(p => `
+  <tr>
+    <td><span class="ped-num">P-${String(p.numero).padStart(5,'0')}</span></td>
+    <td>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+        <span class="ped-cliente">${p.cliente}</span>
+        <span class="tipo-pill ${p.tipo === 'mayorista' ? 'tipo-mayorista' : 'tipo-minorista'}">${p.tipo === 'mayorista' ? 'MAYORISTA' : 'MINORISTA'}</span>
+      </div>
+      <div class="ped-dir">${p.dir}</div>
+    </td>
+    <td><span class="ped-fecha">${p.fecha}</span></td>
+    <td><span class="badge badge-${p.estado}">${p.badge}</span></td>
+    <td class="right"><span class="ped-total">${p.total}</span></td>
+    <td class="right"></td>
+  </tr>
+`).join('');
+</script>
+</body>
+</html>

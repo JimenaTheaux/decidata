@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pedidos — Mockup</title>
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .filters-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .pills-wrap { flex:1; display:flex; align-items:center; gap:6px; }
+  .search-box { position:relative; flex-shrink:0; width:240px; }
+  .table-card { background:#fff; border-radius:16px; box-shadow:0 2px 8px rgba(0,0,0,0.06); overflow:hidden; }
+  .action-btn {
+    height:28px; padding:0 10px; background:#3DD6B5; color:#fff; border:none;
+    border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap; font-family:inherit;
+  }
+  .table-footer { padding:10px 12px; border-top:0.5px solid #F5F7F9; font-size:12px; color:#8E8E93; }
+  tr.row-hidden { display:none; }
+  tr.row-vencida { background:#FFF8F8; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-brand">
+    <div class="navbar-logo">Bu</div>
+    <span class="navbar-brand-name">Burbuja</span>
+  </div>
+  <nav class="navbar-nav">
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      Dashboard
+    </a>
+    <a class="navbar-link navbar-link--active">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+      Pedidos
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clientes
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      Productos
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+      Egresos
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h3.5"/><circle cx="19" cy="16" r="2.5"/><path d="M19 12.5v1M19 18.5v1M15.9 16h1M20.1 16h1M17 13.9l.7.7M19.3 18.1l.7.7"/></svg>
+      Usuarios
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      Producción
+    </a>
+    <a class="navbar-link">
+      <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Reparto
+    </a>
+  </nav>
+  <div class="navbar-user">
+    <div class="navbar-avatar">MG</div>
+    <span class="navbar-username">María González</span>
+    <button class="navbar-logout" aria-label="Cerrar sesión">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+    <h1 class="section-title">Pedidos</h1>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir
+      </button>
+      <button class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo pedido
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-row">
+    <div class="pills-wrap" id="pills">
+      <button class="pill pill--active" data-estado="">Todos <span class="pill-count">10</span></button>
+      <button class="pill" data-estado="confirmado">Confirmado <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="en_produccion">En producción <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="cerrado">Cerrado <span class="pill-count">3</span></button>
+      <button class="pill" data-estado="borrador">Borrador <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="listo_reparto">Listo reparto <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="en_reparto">En reparto <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="entrega_fallida">Entrega fallida <span class="pill-count">1</span></button>
+      <button class="pill" data-estado="anulado">Anulado <span class="pill-count">1</span></button>
+    </div>
+    <div class="search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" class="search-input" style="width:100%;" placeholder="Buscar…">
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>N° Pedido</th>
+          <th>Cliente</th>
+          <th>Fecha prod.</th>
+          <th>Estado</th>
+          <th style="text-align:right;">Total</th>
+          <th style="text-align:right;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+
+        <tr data-estado="confirmado" data-cliente="carolina pérez">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00248</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Carolina Pérez</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Av. Rivadavia 2340</div>
+          </td>
+          <td><span style="font-size:12px;color:#3DD6B5;font-weight:600;">12 ago</span></td>
+          <td><span class="badge" style="background:#EBF5FF;color:#2B6CB0;">Confirmado</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$18.500,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">A producción</button>
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="en_produccion" data-cliente="martín gómez">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00247</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Martín Gómez</span>
+              <span class="badge-tipo" style="background:#EBF5FF;color:#7EB8E8;">MAYORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Belgrano 1150</div>
+          </td>
+          <td><span style="font-size:12px;color:#3DD6B5;font-weight:600;">12 ago</span></td>
+          <td><span class="badge" style="background:#FFF3E0;color:#E65100;">En producción</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$64.200,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">Marcar listo</button>
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="listo_reparto" data-cliente="lucía fernández" class="row-vencida">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00246</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Lucía Fernández</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">San Martín 88</div>
+          </td>
+          <td><span style="font-size:12px;color:#D32F2F;">10 ago</span></td>
+          <td><span class="badge" style="background:#FFFDE7;color:#C47B00;">Listo para reparto</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$33.900,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">Entregar</button>
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="en_reparto" data-cliente="diego torres" class="row-vencida">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00245</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Diego Torres</span>
+              <span class="badge-tipo" style="background:#EBF5FF;color:#7EB8E8;">MAYORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Sarmiento 452</div>
+          </td>
+          <td><span style="font-size:12px;color:#D32F2F;">09 ago</span></td>
+          <td><span class="badge" style="background:#EBF5FF;color:#2B6CB0;">En reparto</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$132.750,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">Entregar</button>
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="cerrado" data-cliente="valentina ruiz">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00244</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Valentina Ruiz</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Mitre 210</div>
+          </td>
+          <td><span style="font-size:12px;color:#8E8E93;">08 ago</span></td>
+          <td><span class="badge" style="background:#E8FAF6;color:#28B99A;">Cerrado</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$27.300,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="entrega_fallida" data-cliente="nicolás medina" class="row-vencida">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00243</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Nicolás Medina</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Alberdi 675</div>
+          </td>
+          <td><span style="font-size:12px;color:#D32F2F;">08 ago</span></td>
+          <td><span class="badge" style="background:#FEF2F2;color:#C0392B;">Entrega fallida</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$45.000,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">Reagendar</button>
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="cerrado" data-cliente="sofía álvarez">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00242</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Sofía Álvarez</span>
+              <span class="badge-tipo" style="background:#EBF5FF;color:#7EB8E8;">MAYORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Independencia 1300</div>
+          </td>
+          <td><span style="font-size:12px;color:#8E8E93;">05 ago</span></td>
+          <td><span class="badge" style="background:#E8FAF6;color:#28B99A;">Cerrado</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$98.600,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="anulado" data-cliente="franco rojas">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00241</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Franco Rojas</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Colón 340</div>
+          </td>
+          <td><span style="font-size:12px;color:#8E8E93;">05 ago</span></td>
+          <td><span class="badge" style="background:#F0F0F0;color:#9A9A9A;">Anulado</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$12.000,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="borrador" data-cliente="camila suárez">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00240</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Camila Suárez</span>
+              <span class="badge-tipo" style="background:#F5F7F9;color:#8E8E93;">MINORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Pellegrini 990</div>
+          </td>
+          <td><span style="font-size:12px;color:#8E8E93;">13 ago</span></td>
+          <td><span class="badge" style="background:#F0F0F0;color:#9A9A9A;">Borrador</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$8.400,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="action-btn">Confirmar</button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr data-estado="cerrado" data-cliente="agustín ibarra">
+          <td><span style="font-size:12px;font-weight:700;color:#3DD6B5;">P-00239</span></td>
+          <td style="max-width:260px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="font-weight:600;font-size:13px;color:#1C1C1E;">Agustín Ibarra</span>
+              <span class="badge-tipo" style="background:#EBF5FF;color:#7EB8E8;">MAYORISTA</span>
+            </div>
+            <div style="font-size:11px;color:#8E8E93;">Moreno 55</div>
+          </td>
+          <td><span style="font-size:12px;color:#8E8E93;">04 ago</span></td>
+          <td><span class="badge" style="background:#E8FAF6;color:#28B99A;">Cerrado</span></td>
+          <td style="text-align:right;"><span style="font-size:13px;font-weight:700;">$210.400,00</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+              <button class="icon-btn" style="color:#25D366;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+    <div class="table-footer" id="footerCount">10 pedidos</div>
+  </div>
+
+</main>
+
+<script>
+  const pills = document.querySelectorAll('#pills .pill');
+  const rows = document.querySelectorAll('#tbody tr');
+  const qInput = document.getElementById('q');
+  const footerCount = document.getElementById('footerCount');
+  let estadoActivo = '';
+
+  function applyFilters() {
+    const q = qInput.value.trim().toLowerCase();
+    let visible = 0;
+    rows.forEach(row => {
+      const matchesEstado = !estadoActivo || row.dataset.estado === estadoActivo;
+      const matchesQ = !q || row.dataset.cliente.includes(q);
+      const show = matchesEstado && matchesQ;
+      row.classList.toggle('row-hidden', !show);
+      if (show) visible++;
+    });
+    footerCount.textContent = `${visible} pedido${visible !== 1 ? 's' : ''}`;
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('pill--active'));
+    p.classList.add('pill--active');
+    estadoActivo = p.dataset.estado;
+    applyFilters();
+  }));
+
+  qInput.addEventListener('input', applyFilters);
+</script>
+
+</body>
+</html>

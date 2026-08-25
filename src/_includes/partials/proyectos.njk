@@ -1,0 +1,65 @@
+{% from "partials/notebook-mockup.njk" import notebookMockup %}
+
+<section class="proyectos js-reveal" id="proyectos">
+  <h2 class="proyectos__title">Proyectos</h2>
+
+  <div class="proyectos__filtros" role="group" aria-label="Filtrar proyectos por categoría">
+    <button type="button" class="proyectos__filtro is-active" data-categoria="todos">Todos</button>
+    <button type="button" class="proyectos__filtro" data-categoria="gestion">Gestión</button>
+    <button type="button" class="proyectos__filtro" data-categoria="pedidos">Pedidos</button>
+  </div>
+
+  <div class="proyectos__grid">
+    {% for proyecto in proyectos %}
+    <article class="proyectos__card" data-categoria="{{ proyecto.categoria }}">
+      <div class="proyectos__mockup">
+        {{ notebookMockup(proyecto.pantallas, proyecto.nombre, loop.index) }}
+      </div>
+
+      <div class="proyectos__titulo-fila">
+        {% if proyecto.logo %}
+          <img class="proyectos__logo" src="{{ proyecto.logo }}" alt="Logo de {{ proyecto.nombre }}" width="24" height="24" loading="lazy">
+        {% endif %}
+        <h3 class="proyectos__nombre">{{ proyecto.nombre }}</h3>
+      </div>
+
+      <p class="proyectos__resumen"><em>&ldquo;{{ proyecto.dolor_sintesis }}&rdquo;</em> → {{ proyecto.resultado }}</p>
+
+      <button type="button" class="proyectos__detalle-link"
+        data-proyecto-detalle
+        data-nombre="{{ proyecto.nombre }}"
+        data-logo="{{ proyecto.logo }}"
+        data-problema="{{ proyecto.problema }}"
+        data-solucion="{{ proyecto.solucion }}"
+        data-resultado="{{ proyecto.resultado }}">Ver caso completo →</button>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="proyectos__modal" data-proyecto-modal hidden>
+    <div class="proyectos__modal-fondo" data-proyecto-modal-cerrar></div>
+    <div class="proyectos__modal-contenido" role="dialog" aria-modal="true" aria-labelledby="proyectos-modal-nombre">
+      <button type="button" class="proyectos__modal-cerrar" data-proyecto-modal-cerrar aria-label="Cerrar detalle">&times;</button>
+      <div class="proyectos__modal-titulo-fila">
+        <img class="proyectos__modal-logo" data-proyecto-modal-logo src="" alt="" width="40" height="40" hidden>
+        <h3 id="proyectos-modal-nombre" data-proyecto-modal-nombre></h3>
+      </div>
+      <div class="proyectos__modal-bloque proyectos__modal-bloque--problema">
+        <p class="proyectos__modal-etiqueta">Problema</p>
+        <p data-proyecto-modal-problema></p>
+      </div>
+      <div class="proyectos__modal-bloque">
+        <p class="proyectos__modal-etiqueta">Solución</p>
+        <p data-proyecto-modal-solucion></p>
+      </div>
+      <div class="proyectos__modal-bloque proyectos__modal-bloque--resultado" data-proyecto-modal-resultado-bloque>
+        <p class="proyectos__modal-etiqueta">Resultado</p>
+        <p data-proyecto-modal-resultado></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/js/proyectos-filtro.js" defer></script>
+<script src="/js/notebook-mockup.js" defer></script>
+<script src="/js/proyectos-detalle.js" defer></script>

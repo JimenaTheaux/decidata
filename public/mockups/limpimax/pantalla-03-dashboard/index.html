@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex, nofollow">
+<title>Limpimax Gestión — Dashboard (mockup)</title>
+<link rel="stylesheet" href="../shared/mockup.css">
+<style>
+  .i { display: inline-flex; flex-shrink: 0; }
+  .kpi-row1 { grid-template-columns: 1fr 2fr 1fr 1fr; gap: 10px; }
+  .bottom-row { grid-template-columns: 1fr 1fr 340px; gap: 10px; }
+  .lower-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-brand">
+      <img src="../shared/img/logo-mark.png" alt="Limpimax">
+      <span>Limpimax</span>
+    </div>
+    <nav class="navbar-nav">
+      <a class="navbar-link active" href="index.html">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a class="navbar-link" href="../pantalla-01-pedidos/index.html">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        Pedidos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Clientes
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        Productos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h11l5 5v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>
+        Egresos
+      </a>
+      <a class="navbar-link">
+        <svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Usuarios
+      </a>
+    </nav>
+    <div class="navbar-user">
+      <div class="navbar-avatar">MD</div>
+      <span class="navbar-username">Mockup Demo</span>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <div class="app-content" style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Topbar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
+        <h1 class="section-title">Dashboard</h1>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="date" value="2026-08-01" readonly style="height:32px;border:0.5px solid #D1D5DB;border-radius:6px;padding:0 10px;font-size:11px;font-family:Inter,sans-serif;color:#1A2B3C;background:#fff;box-sizing:border-box;">
+          <input type="date" value="2026-08-12" readonly style="height:32px;border:0.5px solid #D1D5DB;border-radius:6px;padding:0 10px;font-size:11px;font-family:Inter,sans-serif;color:#1A2B3C;background:#fff;box-sizing:border-box;">
+          <button class="btn btn-secondary" style="height:32px;padding:0 12px;font-size:11px;min-height:32px;">Listado del día</button>
+        </div>
+      </div>
+
+      <p style="margin:0;font-size:12px;color:#4A5568;">Miércoles 12 de agosto de 2026</p>
+
+      <!-- KPIs fila 1 -->
+      <div class="grid kpi-row1">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1B9ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+            <span class="kpi-label">Pedidos</span>
+          </div>
+          <div class="kpi-value">42</div>
+          <p class="kpi-sub">6 pendiente(s) de cierre</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1B9ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span class="kpi-label">Total cobrado</span>
+          </div>
+          <div class="kpi-value">$1.245.800</div>
+          <div style="display:flex;margin-top:8px;">
+            <div style="flex:1;border-right:0.5px solid #F4F6F8;padding-right:10px;">
+              <div style="font-size:8px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:#4A5568;margin-bottom:2px;">Efectivo</div>
+              <div style="font-size:12px;font-weight:500;color:#1A2B3C;">$680.300</div>
+            </div>
+            <div style="flex:1;padding-left:10px;">
+              <div style="font-size:8px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:#4A5568;margin-bottom:2px;">Transf.</div>
+              <div style="font-size:12px;font-weight:500;color:#1A2B3C;">$565.500</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="kpi-card" style="border-color:#F9D9A0;text-align:left;cursor:pointer;font-family:Inter,sans-serif;" id="btnPend">
+          <div class="kpi-header">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F9A825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="kpi-label">Pend. de cobro</span>
+          </div>
+          <div class="kpi-value" style="color:#F9A825;">$87.400</div>
+          <p class="kpi-sub" style="color:#1B9ED6;font-weight:600;">4 clientes · Ver →</p>
+        </button>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1B9ED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+            <span class="kpi-label">Costo prod.</span>
+          </div>
+          <div class="kpi-value" style="color:#1B9ED6;">$412.600</div>
+          <p class="kpi-sub">ventas cobradas</p>
+        </div>
+      </div>
+
+      <!-- Ganancia neta -->
+      <div style="background:#fff;border:0.5px solid #D1D5DB;border-radius:10px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A2B3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          <span class="kpi-label">Ganancia neta</span>
+          <span style="font-size:22px;font-weight:500;color:#2E9E5C;letter-spacing:-0.5px;">$638.200</span>
+        </div>
+        <span style="font-size:12px;color:#4A5568;">Egresos $195.000</span>
+      </div>
+
+      <!-- Evolución + estado de pedidos -->
+      <div class="grid bottom-row">
+        <div class="panel" style="grid-column:span 2;">
+          <div class="panel-header">Evolución de ventas</div>
+          <div style="padding:14px 16px;">
+            <span style="font-size:20px;font-weight:500;color:#1A2B3C;letter-spacing:-0.5px;">$1.245.800</span>
+            <div style="display:flex;gap:14px;margin-top:10px;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <div style="width:8px;height:8px;border-radius:2px;background:#0D5C8A;"></div>
+                <span style="font-size:10px;color:#4A5568;">Período actual</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <div style="width:14px;height:2px;border-radius:1px;background:repeating-linear-gradient(90deg,#D1D5DB 0,#D1D5DB 3px,transparent 3px,transparent 6px);"></div>
+                <span style="font-size:10px;color:#4A5568;">Mes anterior</span>
+              </div>
+            </div>
+            <div style="height:100px;position:relative;">
+              <canvas id="chartEvolucion"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Estado de pedidos</div>
+          <div id="estadoPanel"></div>
+        </div>
+      </div>
+
+      <!-- Más vendidos + Bidones -->
+      <div class="grid lower-row">
+        <div class="panel">
+          <div style="padding:10px 16px;border-bottom:0.5px solid #F4F6F8;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;font-weight:500;color:#1A2B3C;">Más vendidos</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="display:flex;background:#F4F6F8;border-radius:6px;padding:2px;gap:2px;">
+                <button class="topToggle active" data-ver="producto" style="padding:3px 9px;border-radius:4px;border:none;cursor:pointer;font-size:10px;font-weight:500;font-family:Inter,sans-serif;background:#fff;color:#1A2B3C;box-shadow:0 1px 3px rgba(0,0,0,0.08);">Productos</button>
+                <button class="topToggle" data-ver="categoria" style="padding:3px 9px;border-radius:4px;border:none;cursor:pointer;font-size:10px;font-weight:500;font-family:Inter,sans-serif;background:transparent;color:#9CA3AF;">Categorías</button>
+              </div>
+              <span style="font-size:10px;color:#9CA3AF;">01 ago — 12 ago</span>
+            </div>
+          </div>
+          <div id="topLista"></div>
+        </div>
+
+        <div class="panel">
+          <div style="padding:10px 16px;border-bottom:0.5px solid #F4F6F8;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;font-weight:500;color:#1A2B3C;">Detalle de bidones</span>
+            <button class="btn" style="height:28px;padding:0 10px;font-size:11px;font-weight:500;color:#0D5C8A;background:#EEF4FA;border:0.5px solid #BDD4EA;border-radius:6px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar Excel
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:100px 1fr 110px 110px 120px;gap:8px;padding:7px 16px;border-bottom:0.5px solid #F4F6F8;">
+            <span style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;">N° Pedido</span>
+            <span style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;">Cliente</span>
+            <span style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;">Total pedido</span>
+            <span style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;">Costo bidones</span>
+            <span style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;">Total sin bid.</span>
+          </div>
+          <div id="bidonesLista"></div>
+          <div style="display:grid;grid-template-columns:100px 1fr 110px 110px 120px;gap:8px;padding:9px 16px;align-items:center;border-top:1px solid #E5E7EB;background:#F9FAFB;">
+            <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#4A5568;grid-column:1/3;">Total (4 pedidos)</span>
+            <span style="font-size:12px;font-weight:500;color:#1A2B3C;text-align:right;">$510.900,00</span>
+            <span style="font-size:12px;font-weight:500;color:#F57C00;text-align:right;">$18.000,00</span>
+            <span style="font-size:12px;font-weight:500;color:#2E9E5C;text-align:right;">$492.900,00</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─── Sheet: Pendientes de cobro ─────────────────────────────────────────── -->
+<div id="sheetOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:400;">
+  <div style="position:absolute;top:0;right:0;bottom:0;width:100%;max-width:420px;background:#fff;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,0.12);">
+    <div style="padding:20px 24px 16px;border-bottom:1px solid #F0F0F0;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <p style="margin:0;font-size:16px;font-weight:700;color:#1A2B3C;">Pendientes de cobro</p>
+        <p style="margin:4px 0 0;font-size:13px;color:#4A5568;">4 clientes con saldo pendiente</p>
+      </div>
+      <button id="btnCerrarSheet" style="background:none;border:none;cursor:pointer;color:#4A5568;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px;">
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:3px solid #F9A825;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:600;font-size:14px;color:#1A2B3C;">Distribuidora Norte SRL</span>
+        <span style="font-weight:700;font-size:16px;color:#F57C00;">$34.200</span>
+      </div>
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:3px solid #F9A825;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:600;font-size:14px;color:#1A2B3C;">Complejo Deportivo Sur</span>
+        <span style="font-weight:700;font-size:16px;color:#F57C00;">$28.900</span>
+      </div>
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:3px solid #F9A825;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:600;font-size:14px;color:#1A2B3C;">Hotel Las Palmeras</span>
+        <span style="font-weight:700;font-size:16px;color:#F57C00;">$15.300</span>
+      </div>
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:3px solid #F9A825;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:600;font-size:14px;color:#1A2B3C;">Panadería Don Carlos</span>
+        <span style="font-weight:700;font-size:16px;color:#F57C00;">$9.000</span>
+      </div>
+    </div>
+    <div style="padding:16px 24px;border-top:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:14px;font-weight:500;color:#4A5568;">Total pendiente</span>
+      <span style="font-size:22px;font-weight:700;color:#F57C00;letter-spacing:-0.5px;">$87.400</span>
+    </div>
+  </div>
+</div>
+
+<span class="demo-badge">MOCKUP · datos ficticios</span>
+
+<script src="../shared/js/chart.umd.min.js"></script>
+<script>
+// ─── Estado de pedidos ───────────────────────────────────────────────────────
+const ESTADOS_PANEL = [
+  { estado: 'en_produccion',   label: 'En producción',      color: '#F57C00', count: 5  },
+  { estado: 'listo_reparto',   label: 'Listo para reparto',  color: '#F9A825', count: 3  },
+  { estado: 'en_reparto',      label: 'En reparto',          color: '#1565C0', count: 2  },
+  { estado: 'cerrado',         label: 'Cerrado',             color: '#145A32', count: 28 },
+  { estado: 'entrega_fallida', label: 'Entrega fallida',     color: '#D32F2F', count: 1  },
+];
+const maxCount = Math.max(...ESTADOS_PANEL.map(e => e.count));
+document.getElementById('estadoPanel').innerHTML = ESTADOS_PANEL.map((e, i) => `
+  <div style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:9px 16px;${i < ESTADOS_PANEL.length - 1 ? 'border-bottom:0.5px solid #F4F6F8;' : ''}">
+    <span class="badge badge-${e.estado}">${e.label}</span>
+    <div style="flex:1;height:3px;border-radius:99px;background:#F4F6F8;">
+      <div style="width:${(e.count / maxCount) * 100}%;height:100%;border-radius:99px;background:${e.color};"></div>
+    </div>
+    <span style="font-size:12px;font-weight:500;color:#1A2B3C;min-width:20px;text-align:right;">${e.count}</span>
+  </div>
+`).join('');
+
+// ─── Más vendidos ────────────────────────────────────────────────────────────
+const TOP_PRODUCTOS = [
+  { nombre: 'Detergente concentrado', frag: 'Floral',  pres: '5L',  total: 148 },
+  { nombre: 'Lavandina',              frag: null,      pres: '5L',  total: 132 },
+  { nombre: 'Suavizante para ropa',   frag: 'Lavanda', pres: '1L',  total: 96  },
+  { nombre: 'Limpiador de pisos',     frag: 'Cítrico', pres: '5L',  total: 81  },
+  { nombre: 'Jabón líquido de manos', frag: 'Coco',    pres: '0.5L',total: 64  },
+];
+const TOP_CATEGORIAS = [
+  { nombre: 'Limpieza para ropa', total: 244 },
+  { nombre: 'Limpieza de pisos',  total: 213 },
+  { nombre: 'Higiene personal',   total: 120 },
+  { nombre: 'Desengrasantes',     total: 58  },
+  { nombre: 'Otros',              total: 22  },
+];
+
+function renderTop(ver) {
+  const lista = ver === 'producto' ? TOP_PRODUCTOS : TOP_CATEGORIAS;
+  const maxU  = lista[0].total;
+  document.getElementById('topLista').innerHTML = lista.map((item, i) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;${i < lista.length - 1 ? 'border-bottom:0.5px solid #F4F6F8;' : ''}">
+      <span style="font-size:11px;font-weight:500;color:#9CA3AF;min-width:16px;">${i + 1}</span>
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;">
+        <span style="font-size:12px;font-weight:500;color:#1A2B3C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.nombre}</span>
+        ${ver === 'producto' && item.frag ? `<span style="font-size:9px;color:#0D5C8A;background:#E8F4FF;padding:1px 5px;border-radius:4px;flex-shrink:0;">${item.frag}</span>` : ''}
+        ${ver === 'producto' && item.pres ? `<span style="font-size:9px;color:#4A5568;background:#F4F6F8;padding:1px 5px;border-radius:4px;flex-shrink:0;">${item.pres}</span>` : ''}
+      </div>
+      <span style="font-size:12px;font-weight:500;color:#0D5C8A;min-width:52px;text-align:right;flex-shrink:0;">${item.total} u.</span>
+      <div style="width:80px;height:3px;border-radius:99px;background:#F4F6F8;flex-shrink:0;">
+        <div style="width:${(item.total / maxU) * 100}%;height:100%;border-radius:99px;background:#0D5C8A;"></div>
+      </div>
+    </div>
+  `).join('');
+}
+renderTop('producto');
+document.querySelectorAll('.topToggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.topToggle').forEach(b => {
+      b.classList.remove('active');
+      b.style.background = 'transparent'; b.style.color = '#9CA3AF'; b.style.boxShadow = 'none';
+    });
+    btn.classList.add('active');
+    btn.style.background = '#fff'; btn.style.color = '#1A2B3C'; btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
+    renderTop(btn.dataset.ver);
+  });
+});
+
+// ─── Detalle de bidones ──────────────────────────────────────────────────────
+const BIDONES = [
+  { numero: 201, cliente: 'Distribuidora Norte SRL', total: 96200,  bidones: 3600 },
+  { numero: 198, cliente: 'Hotel Las Palmeras',       total: 143000, bidones: 5400 },
+  { numero: 196, cliente: 'Complejo Deportivo Sur',   total: 210500, bidones: 7200 },
+  { numero: 191, cliente: 'Lavadero AutoBrillo',      total: 61200,  bidones: 1800 },
+];
+const fmtP = n => '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2 });
+document.getElementById('bidonesLista').innerHTML = BIDONES.map((p, i) => `
+  <div style="display:grid;grid-template-columns:100px 1fr 110px 110px 120px;gap:8px;padding:9px 16px;align-items:center;${i < BIDONES.length - 1 ? 'border-bottom:0.5px solid #F4F6F8;' : ''}">
+    <span style="font-size:12px;font-weight:500;color:#0D5C8A;">P-${String(p.numero).padStart(5,'0')}</span>
+    <span style="font-size:12px;color:#1A2B3C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.cliente}</span>
+    <span style="font-size:12px;color:#1A2B3C;text-align:right;">${fmtP(p.total)}</span>
+    <span style="font-size:12px;color:#F57C00;font-weight:500;text-align:right;">${fmtP(p.bidones)}</span>
+    <span style="font-size:12px;color:#2E9E5C;text-align:right;">${fmtP(p.total - p.bidones)}</span>
+  </div>
+`).join('');
+
+// ─── Sheet pendientes de cobro ───────────────────────────────────────────────
+const sheetOverlay = document.getElementById('sheetOverlay');
+document.getElementById('btnPend').addEventListener('click', () => { sheetOverlay.style.display = 'block'; });
+document.getElementById('btnCerrarSheet').addEventListener('click', () => { sheetOverlay.style.display = 'none'; });
+sheetOverlay.addEventListener('click', e => { if (e.target === sheetOverlay) sheetOverlay.style.display = 'none'; });
+
+// ─── Gráfico de evolución de ventas ──────────────────────────────────────────
+const labels = ['01/08','02/08','03/08','04/08','05/08','06/08','07/08','08/08','09/08','10/08','11/08','12/08'];
+const actual   = [42000, 68000, 51000, 95000, 110000, 88000, 130000, 142000, 121000, 158000, 105000, 135000];
+const anterior = [30000, 45000, 60000, 58000, 72000, 65000, 80000, 91000, 85000, 98000, 89000, 102000];
+
+new Chart(document.getElementById('chartEvolucion').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      { label: 'Período actual', data: actual, borderColor: '#0D5C8A', borderWidth: 1.5, pointRadius: 2, pointBackgroundColor: '#0D5C8A', tension: 0.4, fill: false },
+      { label: 'Mes anterior', data: anterior, borderColor: '#D1D5DB', borderWidth: 1, pointRadius: 0, tension: 0.4, borderDash: [3,3], fill: false },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.dataset.label}: $${(c.parsed.y ?? 0).toLocaleString('es-AR')}` } },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Inter' }, color: '#9CA3AF' }, border: { display: false } },
+      y: { display: false },
+    },
+  },
+});
+</script>
+</body>
+</html>

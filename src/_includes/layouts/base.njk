@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or "deciDATA" }}</title>
+  <meta name="description" content="{{ description or 'deciDATA — sistemas de gestión a medida para pymes que hoy improvisan con papel, WhatsApp y Excel. Promovemos decisiones basadas en datos.' }}">
+
+  <link rel="canonical" href="https://decidata.com.ar{{ page.url }}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title or 'deciDATA' }}">
+  <meta property="og:description" content="{{ description or 'Sistemas de gestión a medida para pymes que hoy improvisan con papel, WhatsApp y Excel.' }}">
+  <meta property="og:url" content="https://decidata.com.ar{{ page.url }}">
+  <meta property="og:image" content="https://decidata.com.ar/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "deciDATA",
+    "url": "https://decidata.com.ar/",
+    "logo": "https://decidata.com.ar/images/logo-black.png",
+    "description": "Sistemas de gestión a medida para pymes que hoy improvisan con papel, WhatsApp y Excel. Promovemos la toma de decisiones basadas en datos.",
+    "sameAs": [
+      "https://instagram.com/decidata.soluciones"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{ content | safe }}
+  {% include "partials/whatsapp-flotante.njk" %}
+  <script src="/js/nav-drawer.js" defer></script>
+  <script src="/js/scroll-reveal.js" defer></script>
+</body>
+</html>

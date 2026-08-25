@@ -1,0 +1,26 @@
+<section class="contacto js-reveal" id="contacto">
+  <div class="contacto__intro">
+    <h2 class="contacto__title">Contacto</h2>
+    <p class="contacto__subtitle">Contanos qué necesitás gestionar y vemos cómo resolverlo.</p>
+    <a class="contacto__whatsapp" href="https://wa.me/5493525529966" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+  </div>
+
+  <form class="contacto__form" id="contacto-form" action="https://formspree.io/f/xljrynle" method="POST">
+    <input type="hidden" name="_subject" value="Nuevo contacto desde decidata.com.ar">
+    <input class="contacto__honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label class="contacto__label" for="contacto-nombre">Nombre</label>
+    <input class="contacto__input" type="text" id="contacto-nombre" name="nombre" required>
+
+    <label class="contacto__label" for="contacto-medio">Email o teléfono</label>
+    <input class="contacto__input" type="text" id="contacto-medio" name="contacto" required>
+
+    <label class="contacto__label" for="contacto-mensaje">Mensaje</label>
+    <textarea class="contacto__input" id="contacto-mensaje" name="mensaje" rows="4" required></textarea>
+
+    <button class="contacto__submit" type="submit">Enviar</button>
+    <p class="contacto__estado" data-contacto-estado role="status" aria-live="polite" hidden></p>
+  </form>
+</section>
+
+<script src="/js/contacto-form.js" defer></script>

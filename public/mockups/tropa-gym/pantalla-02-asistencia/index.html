@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tropa Gym — Marcar asistencia (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,300,0..1&display=swap"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: '#0d160b',
+          foreground: '#dbe6d3',
+          surface: '#0d160b',
+          'surface-container-lowest': '#081006',
+          'surface-container-low': '#151e12',
+          'surface-container': '#192216',
+          'surface-container-high': '#232c20',
+          'surface-container-highest': '#2e372a',
+          'surface-variant': '#2e372a',
+          'on-surface': '#dbe6d3',
+          'on-surface-variant': '#bbcbb2',
+          outline: '#86957e',
+          'outline-variant': '#3d4b37',
+          'primary-fixed': '#77ff62',
+          'primary-fixed-dim': '#40e432',
+          primary: '#40e432',
+          error: '#ffb4ab',
+        },
+        fontFamily: {
+          anton: ['Anton', 'sans-serif'],
+          oswald: ['Oswald', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+        },
+        borderRadius: { card: '16px' },
+        spacing: { gutter: '24px' },
+      },
+    },
+  }
+</script>
+<style>
+  html, body { background: #0d160b; }
+  body { font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+    text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal;
+    direction: ltr; -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0.35, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+</head>
+<body class="bg-background text-foreground">
+
+<div class="flex min-h-screen flex-col items-center gap-3 bg-background px-6 py-4">
+  <img src="logo.png" alt="Tropa Gym" class="h-auto w-full max-w-[130px]" />
+
+  <div class="w-full max-w-2xl rounded-card border border-outline-variant bg-surface-container p-4">
+
+    <!-- Paso 1: buscar alumno -->
+    <div id="paso-buscar" class="flex flex-col items-center gap-3">
+      <h1 class="font-oswald text-lg font-bold uppercase tracking-[0.02em] text-on-surface">Marcar asistencia</h1>
+      <input
+        id="input-busqueda"
+        type="text"
+        placeholder="DNI, nombre o apellido…"
+        class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 text-center font-inter text-lg text-on-surface outline-none focus:border-primary"
+        oninput="filtrar(this.value)"
+      />
+
+      <div id="resultados" class="flex w-full flex-col overflow-hidden rounded-lg border border-outline-variant"></div>
+      <p id="sin-resultados" class="hidden font-inter text-sm text-on-surface-variant">No se encontró ningún alumno. Consultá en recepción.</p>
+
+      <div class="grid w-full max-w-xs grid-cols-3 gap-1.5">
+        <button type="button" onclick="tecla('1')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">1</button>
+        <button type="button" onclick="tecla('2')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">2</button>
+        <button type="button" onclick="tecla('3')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">3</button>
+        <button type="button" onclick="tecla('4')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">4</button>
+        <button type="button" onclick="tecla('5')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">5</button>
+        <button type="button" onclick="tecla('6')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">6</button>
+        <button type="button" onclick="tecla('7')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">7</button>
+        <button type="button" onclick="tecla('8')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">8</button>
+        <button type="button" onclick="tecla('9')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">9</button>
+        <button type="button" onclick="tecla('borrar')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined !text-[20px]">backspace</span></button>
+        <button type="button" onclick="tecla('0')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high">0</button>
+        <button type="button" onclick="tecla('limpiar')" class="flex h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low font-oswald text-lg font-bold text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined !text-[20px]">close</span></button>
+      </div>
+    </div>
+
+    <!-- Paso 2: disciplina / turno / fecha -->
+    <div id="paso-detalle" class="hidden flex-col gap-3">
+      <div class="text-center">
+        <p id="alumno-nombre" class="font-oswald text-lg font-bold uppercase text-on-surface"></p>
+        <p id="alumno-dni" class="font-inter text-sm text-on-surface-variant"></p>
+      </div>
+
+      <div>
+        <p class="mb-2 font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Disciplina</p>
+        <div id="chips-disciplina" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="bloque-turno">
+        <p class="mb-2 font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Turno</p>
+        <div id="chips-turno" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="bloque-hora-libre" class="hidden flex flex-col gap-1.5">
+        <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Hora</label>
+        <div class="flex items-center gap-2">
+          <select class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary"><option>18</option></select>
+          <span class="font-inter text-sm text-on-surface-variant">:</span>
+          <select class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary"><option>30</option></select>
+          <span class="font-inter text-xs text-on-surface-variant">HS</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Fecha</label>
+        <input type="text" value="12/08/2026" readonly class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary" />
+      </div>
+
+      <div class="flex justify-between gap-3">
+        <button type="button" onclick="reiniciar()" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-outline-variant bg-transparent text-on-surface hover:bg-surface-container-high">Cancelar</button>
+        <button id="btn-confirmar" type="button" onclick="confirmar()" disabled class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-primary text-[#06210a] hover:bg-primary-fixed disabled:pointer-events-none disabled:opacity-50">Confirmar asistencia</button>
+      </div>
+    </div>
+
+    <!-- Paso 3: resultado -->
+    <div id="paso-resultado" class="hidden flex-col items-center gap-3 text-center">
+      <span class="material-symbols-outlined !text-[36px] text-primary">check_circle</span>
+      <p id="resultado-nombre" class="font-oswald text-lg font-bold uppercase text-on-surface"></p>
+
+      <div id="resultado-pill" class="rounded-lg border px-4 py-1.5 font-inter text-sm"></div>
+
+      <div class="w-full">
+        <p class="mb-2 font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Tus últimas asistencias</p>
+        <div id="resultado-fechas" class="flex flex-wrap justify-center gap-2"></div>
+      </div>
+
+      <button type="button" onclick="reiniciar()" class="inline-flex items-center justify-center gap-1.5 rounded-lg border px-4 py-2 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] border-primary bg-primary text-[#06210a] hover:bg-primary-fixed">Listo</button>
+    </div>
+  </div>
+
+  <button type="button" class="font-inter text-xs text-on-surface-variant underline">Salir del modo check-in</button>
+
+  <footer class="mt-2 font-inter text-[11px] text-on-surface-variant/60">Tropa Gym</footer>
+</div>
+
+<script>
+  const ALUMNOS = [
+    { nombre: 'Lucas', apellido: 'Fernández', dni: '00.000.001', disciplinaId: 'boxeo', debe: false },
+    { nombre: 'Martina', apellido: 'Gómez', dni: '00.000.002', disciplinaId: 'muay-thai', debe: true },
+    { nombre: 'Franco', apellido: 'Ibarra', dni: '00.000.003', disciplinaId: 'funcional', debe: false },
+    { nombre: 'Camila', apellido: 'Rodríguez', dni: '00.000.004', disciplinaId: 'jiu-jitsu', debe: false },
+    { nombre: 'Nicolás', apellido: 'Suárez', dni: '00.000.005', disciplinaId: 'musculacion', debe: true },
+    { nombre: 'Valentina', apellido: 'Acosta', dni: '00.000.006', disciplinaId: 'boxeo', debe: false },
+    { nombre: 'Tomás', apellido: 'Herrera', dni: '00.000.007', disciplinaId: 'mma', debe: false },
+  ]
+
+  const DISCIPLINAS = [
+    { id: 'boxeo', nombre: 'Boxeo', horarioLibre: false },
+    { id: 'muay-thai', nombre: 'Muay Thai', horarioLibre: false },
+    { id: 'funcional', nombre: 'Funcional', horarioLibre: false },
+    { id: 'jiu-jitsu', nombre: 'Jiu Jitsu', horarioLibre: false },
+    { id: 'mma', nombre: 'MMA', horarioLibre: false },
+    { id: 'musculacion', nombre: 'Musculación', horarioLibre: true },
+  ]
+
+  const TURNOS = [
+    { id: 't1', nombre: 'Mañana', hora: '07:00', conteo: 12 },
+    { id: 't2', nombre: 'Tarde', hora: '18:00', conteo: 8 },
+    { id: 't3', nombre: 'Noche', hora: '20:00', conteo: 15 },
+  ]
+
+  let alumnoActual = null
+  let disciplinaSel = null
+  let turnoSel = null
+
+  function filtrar(term) {
+    const t = term.trim().toLowerCase()
+    const cont = document.getElementById('resultados')
+    const sinRes = document.getElementById('sin-resultados')
+    cont.innerHTML = ''
+    if (t.length < 2) { sinRes.classList.add('hidden'); return }
+    const matches = ALUMNOS.filter(a =>
+      a.dni.toLowerCase().includes(t) || a.nombre.toLowerCase().includes(t) || a.apellido.toLowerCase().includes(t)
+    ).slice(0, 8)
+    if (matches.length === 0) { sinRes.classList.remove('hidden'); return }
+    sinRes.classList.add('hidden')
+    matches.forEach(a => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'border-b border-outline-variant bg-surface-container-low px-3 py-2 text-left font-inter text-sm text-on-surface last:border-b-0 hover:bg-surface-container-high'
+      btn.innerHTML = `${a.nombre} ${a.apellido} <span class="text-on-surface-variant">— DNI ${a.dni}</span>`
+      btn.onclick = () => seleccionarAlumno(a)
+      cont.appendChild(btn)
+    })
+  }
+
+  function tecla(t) {
+    const input = document.getElementById('input-busqueda')
+    if (t === 'borrar') input.value = input.value.slice(0, -1)
+    else if (t === 'limpiar') input.value = ''
+    else input.value += t
+    filtrar(input.value)
+  }
+
+  function renderChipsDisciplina() {
+    const cont = document.getElementById('chips-disciplina')
+    cont.innerHTML = ''
+    DISCIPLINAS.forEach(d => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      const sel = disciplinaSel === d.id
+      btn.className = `rounded-lg border px-3 py-1.5 font-inter text-sm transition-colors ${sel ? 'border-primary bg-primary text-[#06210a]' : 'border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`
+      btn.textContent = d.nombre
+      btn.onclick = () => { disciplinaSel = d.id; turnoSel = null; renderChipsDisciplina(); renderChipsTurno(); actualizarBoton() }
+      cont.appendChild(btn)
+    })
+  }
+
+  function renderChipsTurno() {
+    const disc = DISCIPLINAS.find(d => d.id === disciplinaSel)
+    const bloqueTurno = document.getElementById('bloque-turno')
+    const bloqueHoraLibre = document.getElementById('bloque-hora-libre')
+    if (!disc) { bloqueTurno.classList.add('hidden'); bloqueHoraLibre.classList.add('hidden'); return }
+    if (disc.horarioLibre) {
+      bloqueTurno.classList.add('hidden')
+      bloqueHoraLibre.classList.remove('hidden')
+      return
+    }
+    bloqueHoraLibre.classList.add('hidden')
+    bloqueTurno.classList.remove('hidden')
+    const cont = document.getElementById('chips-turno')
+    cont.innerHTML = ''
+    TURNOS.forEach(t => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      const sel = turnoSel === t.id
+      btn.className = `flex items-center gap-2 rounded-lg border px-3 py-1.5 font-inter text-sm transition-colors ${sel ? 'border-primary bg-primary text-[#06210a]' : 'border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`
+      btn.innerHTML = `${t.nombre} (${t.hora}) <span class="rounded-full px-2 py-0.5 text-xs ${sel ? 'bg-[#06210a]/20' : 'bg-surface-container-highest'}">${t.conteo}</span>`
+      btn.onclick = () => { turnoSel = t.id; renderChipsTurno(); actualizarBoton() }
+      cont.appendChild(btn)
+    })
+  }
+
+  function actualizarBoton() {
+    const disc = DISCIPLINAS.find(d => d.id === disciplinaSel)
+    const listo = disc && (disc.horarioLibre || turnoSel)
+    document.getElementById('btn-confirmar').disabled = !listo
+  }
+
+  function seleccionarAlumno(a) {
+    alumnoActual = a
+    disciplinaSel = a.disciplinaId
+    turnoSel = null
+    document.getElementById('alumno-nombre').textContent = `${a.nombre} ${a.apellido}`
+    document.getElementById('alumno-dni').textContent = `DNI ${a.dni}`
+    document.getElementById('paso-buscar').classList.add('hidden')
+    document.getElementById('paso-detalle').classList.remove('hidden')
+    document.getElementById('paso-detalle').classList.add('flex')
+    renderChipsDisciplina()
+    renderChipsTurno()
+    actualizarBoton()
+  }
+
+  function confirmar() {
+    const a = alumnoActual
+    document.getElementById('paso-detalle').classList.add('hidden')
+    document.getElementById('paso-detalle').classList.remove('flex')
+    document.getElementById('paso-resultado').classList.remove('hidden')
+    document.getElementById('paso-resultado').classList.add('flex')
+    document.getElementById('resultado-nombre').textContent = `¡Listo, ${a.nombre}!`
+
+    const pill = document.getElementById('resultado-pill')
+    if (a.debe) {
+      pill.textContent = 'Tenés un pago pendiente'
+      pill.className = 'rounded-lg border px-4 py-1.5 font-inter text-sm border-error text-error'
+    } else {
+      pill.textContent = 'Estás al día'
+      pill.className = 'rounded-lg border px-4 py-1.5 font-inter text-sm border-primary text-primary'
+    }
+
+    const fechas = ['05/08/2026', '07/08/2026', '10/08/2026', '12/08/2026']
+    const cont = document.getElementById('resultado-fechas')
+    cont.innerHTML = ''
+    fechas.forEach(f => {
+      const span = document.createElement('span')
+      span.className = 'rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 font-inter text-xs text-on-surface'
+      span.textContent = f
+      cont.appendChild(span)
+    })
+  }
+
+  function reiniciar() {
+    alumnoActual = null
+    disciplinaSel = null
+    turnoSel = null
+    document.getElementById('input-busqueda').value = ''
+    document.getElementById('resultados').innerHTML = ''
+    document.getElementById('sin-resultados').classList.add('hidden')
+    document.getElementById('paso-resultado').classList.add('hidden')
+    document.getElementById('paso-resultado').classList.remove('flex')
+    document.getElementById('paso-detalle').classList.add('hidden')
+    document.getElementById('paso-detalle').classList.remove('flex')
+    document.getElementById('paso-buscar').classList.remove('hidden')
+  }
+</script>
+</body>
+</html>

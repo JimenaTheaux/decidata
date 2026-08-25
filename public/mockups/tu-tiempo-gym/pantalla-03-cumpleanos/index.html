@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Tu Tiempo Gym — Cumpleaños (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#81d247; --primary-d:#6ab83a; --mint:#ddecca; --mint-d:#c8e0a8;
+    --sidebar:#1a3a0a; --sidebar-text:#2a4a18; --green-text:#3a5a20;
+    --surface:#f5f5f5; --card:#ffffff; --card-hover:#f0f7e8;
+    --text-primary:#1a3a0a; --text-secondary:#4a6a30; --text-muted:#727272;
+    --border:#ddeec8; --border-s:#c8e0a8;
+    --success:#16a34a; --success-bg:#f0fdf4; --error:#dc2626; --error-bg:#fef2f2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;font-family:'DM Sans',sans-serif;background:var(--surface);-webkit-font-smoothing:antialiased;}
+  body{width:1280px;min-height:800px;position:relative;color:var(--text-primary);}
+  .app{display:flex;min-height:800px;}
+
+  .sidebar{position:fixed;left:0;top:0;height:800px;width:190px;background:#fff;display:flex;flex-direction:column;border-right:1px solid var(--border);z-index:10;}
+  .sidebar-head{padding:18px 18px 14px;border-bottom:1px solid var(--border);}
+  .logo-box{width:30px;height:30px;border-radius:7px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:9px;}
+  .logo-box span{font-size:14px;font-weight:900;color:var(--sidebar);}
+  .brand-name{font-size:12px;font-weight:700;color:var(--text-primary);letter-spacing:-0.01em;margin:0;}
+  .brand-sub{font-size:9px;color:var(--text-muted);margin:1px 0 0;}
+  .nav{flex:1;padding:10px 8px 0;}
+  .nav-label{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(114,114,114,.6);padding:0 8px 2px;}
+  .nav-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;margin-bottom:1px;font-size:11px;color:var(--text-secondary);border-left:3px solid transparent;text-decoration:none;}
+  .nav-item svg{flex-shrink:0;}
+  .nav-item.active{background:var(--mint);color:var(--text-primary);font-weight:600;border-left-color:var(--primary);}
+  .sidebar-foot{padding:12px;border-top:1px solid var(--border);}
+  .sidebar-foot .who{font-size:10px;color:var(--text-muted);margin:0 0 8px;padding:0 9px;}
+  .logout{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;font-size:11px;color:var(--text-muted);}
+
+  .main{flex:1;margin-left:190px;display:flex;flex-direction:column;min-height:800px;}
+  .topbar{height:48px;background:var(--primary);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;position:sticky;top:0;}
+  .topbar .title{font-size:13px;font-weight:700;color:var(--sidebar);}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--sidebar);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--primary);}
+  .content{flex:1;padding:20px;min-width:0;}
+
+  .page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  h1{font-size:20px;font-weight:700;letter-spacing:-0.01em;margin:0;color:var(--text-primary);}
+  .subtitle{font-size:12px;color:var(--text-muted);margin:2px 0 0;}
+
+  .month-nav{display:flex;align-items:center;gap:8px;}
+  .month-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text-muted);font-weight:600;}
+  .month-label{font-size:13px;font-weight:600;color:var(--text-primary);min-width:130px;text-align:center;}
+
+  .tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--surface);border-radius:10px;padding:4px;width:fit-content;}
+  .tab{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-muted);}
+  .tab.active{background:#fff;color:var(--text-primary);box-shadow:0 1px 2px rgba(0,0,0,.06);}
+
+  .calendar{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .cal-head{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border);}
+  .cal-head div{text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);padding:8px 0;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+  .cal-cell{border-top:1px solid var(--border);border-right:1px solid var(--border);min-height:88px;padding:6px;position:relative;}
+  .day-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:600;color:var(--text-muted);}
+  .day-num.has-cumple{color:var(--text-primary);}
+  .day-num.today{background:var(--primary);color:var(--sidebar);}
+  .cal-cell.selected{background:var(--surface);}
+  .dots{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;}
+  .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+  .names{margin-top:4px;}
+  .names p{font-size:9px;font-weight:600;line-height:1.3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .detail-panel{margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+  .detail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .detail-head h3{font-size:13px;font-weight:700;color:var(--text-primary);margin:0;}
+  .detail-close{color:var(--text-muted);}
+  .detail-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;}
+  .detail-name{font-size:13px;font-weight:600;color:var(--text-primary);margin:0;}
+  .detail-meta{display:flex;align-items:center;gap:8px;margin-top:2px;}
+  .detail-grupo{font-size:10px;font-weight:600;}
+  .detail-sep{font-size:11px;color:var(--text-muted);}
+  .detail-phone{font-size:11px;color:var(--text-muted);margin:2px 0 0;}
+  .wa-btn{flex-shrink:0;width:34px;height:34px;border-radius:8px;background:rgba(37,211,102,.1);color:#25D366;display:flex;align-items:center;justify-content:center;}
+
+  .legend{display:flex;gap:16px;margin-top:12px;}
+  .legend-item{display:flex;align-items:center;gap:6px;}
+  .legend-item span{font-size:11px;color:var(--text-muted);}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <div class="logo-box"><span>T</span></div>
+      <p class="brand-name">Tu Tiempo Gym</p>
+      <p class="brand-sub">Sistema de gestión</p>
+    </div>
+    <nav class="nav">
+      <p class="nav-label">Menú</p>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alumnas</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Pagos</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>Egresos</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Asistencia</a>
+      <a class="nav-item active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Cumpleaños</a>
+      <a class="nav-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</a>
+    </nav>
+    <div class="sidebar-foot">
+      <p class="who">Jimena Theaux</p>
+      <div class="logout"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar sesión</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">Cumpleaños</span>
+      <div class="avatar">JT</div>
+    </div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>Cumpleaños</h1>
+          <p class="subtitle">9 alumnas cumplen en Agosto 2026</p>
+        </div>
+        <div class="month-nav">
+          <div class="month-btn">‹</div>
+          <span class="month-label">Agosto 2026</span>
+          <div class="month-btn">›</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendario</div>
+        <div class="tab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Lista</div>
+      </div>
+
+      <div class="calendar">
+        <div class="cal-head">
+          <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+        </div>
+        <div class="cal-grid">
+          <!-- Row 1: empty x6, 1 -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><span class="day-num">1</span></div>
+
+          <!-- Row 2: 2-8 -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);"><span class="day-num">2</span></div>
+          <div class="cal-cell">
+            <span class="day-num has-cumple">3</span>
+            <div class="dots"><span class="dot" style="background:#2563eb;"></span><span class="dot" style="background:#7c3aed;"></span></div>
+            <div class="names"><p style="color:#2563eb;">Valentina G.</p><p style="color:#7c3aed;">Lucía M.</p></div>
+          </div>
+          <div class="cal-cell"><span class="day-num">4</span></div>
+          <div class="cal-cell"><span class="day-num">5</span></div>
+          <div class="cal-cell"><span class="day-num">6</span></div>
+          <div class="cal-cell"><span class="day-num">7</span></div>
+          <div class="cal-cell"><span class="day-num">8</span></div>
+
+          <!-- Row 3: 9-15 -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);">
+            <span class="day-num has-cumple">9</span>
+            <div class="dots"><span class="dot" style="background:#16a34a;"></span></div>
+            <div class="names"><p style="color:#16a34a;">Camila T.</p></div>
+          </div>
+          <div class="cal-cell"><span class="day-num">10</span></div>
+          <div class="cal-cell"><span class="day-num">11</span></div>
+          <div class="cal-cell selected">
+            <span class="day-num has-cumple today">12</span>
+            <div class="dots"><span class="dot" style="background:#7c3aed;"></span></div>
+            <div class="names"><p style="color:#7c3aed;">Agustina L.</p></div>
+          </div>
+          <div class="cal-cell"><span class="day-num">13</span></div>
+          <div class="cal-cell"><span class="day-num">14</span></div>
+          <div class="cal-cell"><span class="day-num">15</span></div>
+
+          <!-- Row 4: 16-22 -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);"><span class="day-num">16</span></div>
+          <div class="cal-cell"><span class="day-num">17</span></div>
+          <div class="cal-cell">
+            <span class="day-num has-cumple">18</span>
+            <div class="dots"><span class="dot" style="background:#2563eb;"></span></div>
+            <div class="names"><p style="color:#2563eb;">Julieta R.</p></div>
+          </div>
+          <div class="cal-cell"><span class="day-num">19</span></div>
+          <div class="cal-cell"><span class="day-num">20</span></div>
+          <div class="cal-cell"><span class="day-num">21</span></div>
+          <div class="cal-cell">
+            <span class="day-num has-cumple">22</span>
+            <div class="dots"><span class="dot" style="background:#7c3aed;"></span></div>
+            <div class="names"><p style="color:#7c3aed;">Florencia D.</p></div>
+          </div>
+
+          <!-- Row 5: 23-29 -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);"><span class="day-num">23</span></div>
+          <div class="cal-cell"><span class="day-num">24</span></div>
+          <div class="cal-cell"><span class="day-num">25</span></div>
+          <div class="cal-cell"><span class="day-num">26</span></div>
+          <div class="cal-cell">
+            <span class="day-num has-cumple">27</span>
+            <div class="dots"><span class="dot" style="background:#16a34a;"></span></div>
+            <div class="names"><p style="color:#16a34a;">Antonella A.</p></div>
+          </div>
+          <div class="cal-cell"><span class="day-num">28</span></div>
+          <div class="cal-cell">
+            <span class="day-num has-cumple">29</span>
+            <div class="dots"><span class="dot" style="background:#2563eb;"></span><span class="dot" style="background:#16a34a;"></span></div>
+            <div class="names"><p style="color:#2563eb;">Martina F.</p><p style="color:#16a34a;">Sofía R.</p></div>
+          </div>
+
+          <!-- Row 6: 30-31 + empty -->
+          <div class="cal-cell" style="border-left:1px solid var(--border);"><span class="day-num">30</span></div>
+          <div class="cal-cell"><span class="day-num">31</span></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+        </div>
+      </div>
+
+      <!-- Panel detalle dia 12 (hoy) -->
+      <div class="detail-panel">
+        <div class="detail-head">
+          <h3>12 de Agosto</h3>
+          <span class="detail-close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+        </div>
+        <div class="detail-row" style="background:#faf5ff;">
+          <div style="flex:1;min-width:0;">
+            <p class="detail-name">Agustina López</p>
+            <div class="detail-meta">
+              <span class="detail-grupo" style="color:#7c3aed;">Adultas</span>
+              <span class="detail-sep">· Cumple 35 años</span>
+            </div>
+            <p class="detail-phone">3513 44-3391</p>
+          </div>
+          <div class="wa-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#2563eb;"></span><span>Niñas</span></div>
+        <div class="legend-item"><span class="dot" style="background:#16a34a;"></span><span>Adolescentes</span></div>
+        <div class="legend-item"><span class="dot" style="background:#7c3aed;"></span><span>Adultas</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "nombre": "Burbuja Limpieza Superpoderosa",
+    "categoria": "pedidos",
+    "problema": "No sé cuánto vendimos, qué producto es lo que más se vende. Escribo el pedido en un excel para enviarle un comprobante al cliente. No tengo el balance del negocio.",
+    "problema_verificado": true,
+    "dolor_sintesis": "Vender sin saber cuánto vendiste.",
+    "solucion": "Pedidos, ventas y balance en un solo lugar. Sabés qué se mueve y cuánto ganás, sin armar el excel a mano.",
+    "resultado": "Visibilidad de ventas y margen por producto — antes inexistente.",
+    "resultado_validado": false,
+    "logo": "/images/logos/burbuja/logo-burbuja.png",
+    "pantallas": [
+      { "nombre": "Dashboard", "ruta": "/mockups/burbuja/pantalla-01-dashboard/index.html" },
+      { "nombre": "Pedidos", "ruta": "/mockups/burbuja/pantalla-02-pedidos/index.html" },
+      { "nombre": "Productos", "ruta": "/mockups/burbuja/pantalla-03-productos/index.html" }
+    ]
+  },
+  {
+    "nombre": "Limpimax",
+    "categoria": "pedidos",
+    "problema": "Transcribir pedidos de celu a cuaderno, pasarle foto a producción, escribir la factura a mano. Mucho tiempo y el mismo pedido reescrito varias veces sin ver trazabilidad.",
+    "problema_verificado": true,
+    "dolor_sintesis": "El mismo pedido, escrito tres veces.",
+    "solucion": "Un pedido se carga una vez y viaja solo: de venta a producción a factura. Sin reescribir nada.",
+    "resultado": "Elimina la triple carga manual por pedido.",
+    "resultado_validado": false,
+    "logo": "/images/logos/limpimax/logo-limpimax.png",
+    "pantallas": [
+      { "nombre": "Pedidos", "ruta": "/mockups/limpimax/pantalla-01-pedidos/index.html" },
+      { "nombre": "Form Pedido", "ruta": "/mockups/limpimax/pantalla-02-form-pedido/index.html" },
+      { "nombre": "Dashboard", "ruta": "/mockups/limpimax/pantalla-03-dashboard/index.html" }
+    ]
+  },
+  {
+    "nombre": "Tu Tiempo Gym",
+    "categoria": "gestion",
+    "problema": "Estoy a ciegas. Sé que funciona, tengo los registros en excel. Pero si me preguntás hoy no sé cuántas alumnas tengo.",
+    "problema_verificado": true,
+    "dolor_sintesis": "Tener los datos y no saber nada igual.",
+    "solucion": "Sabés cuántas alumnas activas tenés y quién debe, en el momento, sin abrir un excel.",
+    "resultado": "De \"no sé cuántas alumnas tengo\" a número exacto en tiempo real.",
+    "resultado_validado": false,
+    "logo": "/images/logos/tu-tiempo-gym/logo-tu-tiempo-gym.png",
+    "pantallas": [
+      { "nombre": "Dashboard", "ruta": "/mockups/tu-tiempo-gym/pantalla-01-dashboard/index.html" },
+      { "nombre": "Alumnas", "ruta": "/mockups/tu-tiempo-gym/pantalla-02-alumnas/index.html" },
+      { "nombre": "Cumpleaños", "ruta": "/mockups/tu-tiempo-gym/pantalla-03-cumpleanos/index.html" }
+    ]
+  },
+  {
+    "nombre": "Talleres JM (Escuela de Fútbol)",
+    "categoria": "gestion",
+    "problema": "Tengo un quilombo con los alumnos, los pagos, los hermanos. No sé quién me debe. No sé quién compró indumentaria. Tengo que ver todo en el WhatsApp.",
+    "problema_verificado": true,
+    "dolor_sintesis": "Buscar la respuesta en el WhatsApp.",
+    "solucion": "Alumnos, pagos, hermanos e indumentaria en un solo lugar. Ya no hay que ir a buscar el dato al chat.",
+    "resultado": "Fin de la búsqueda manual de pagos y compras en WhatsApp.",
+    "resultado_validado": false,
+    "logo": "/images/logos/talleres-jm/logo-talleres-jm.png",
+    "pantallas": [
+      { "nombre": "Deudores WhatsApp", "ruta": "/mockups/talleres-jm/pantalla-01-deudores-whatsapp/index.html" },
+      { "nombre": "Venta Indumentaria", "ruta": "/mockups/talleres-jm/pantalla-02-venta-indumentaria/index.html" },
+      { "nombre": "Pagos", "ruta": "/mockups/talleres-jm/pantalla-03-pagos/index.html" }
+    ]
+  },
+  {
+    "nombre": "Aptitud Centro",
+    "categoria": "gestion",
+    "problema": "No sabemos lo que pasa en la sucursal que no estamos. Tenemos muchos profes, muchas disciplinas. No estamos y tenemos 4 excel distintos donde hacemos coincidir la información. No sabemos si el alumno fue o si está debiendo. Contar las horas de los profes nos lleva muchas horas.",
+    "problema_verificado": true,
+    "dolor_sintesis": "4 excel para saber una sola cosa.",
+    "solucion": "Una sola vista de todas las sucursales y disciplinas. Asistencia, deuda y horas de profes, sin cruzar planillas.",
+    "resultado": "De 4 excels cruzados a una sola fuente de verdad, multi-sucursal.",
+    "resultado_validado": false,
+    "logo": "/images/logos/aptitud-centro/logo-aptitud-centro.png",
+    "pantallas": [
+      { "nombre": "Login", "ruta": "/mockups/aptitud-centro/pantalla-01-login/index.html" },
+      { "nombre": "Historial Pagos", "ruta": "/mockups/aptitud-centro/pantalla-02-historial-pagos/index.html" },
+      { "nombre": "Asistencia Profesores", "ruta": "/mockups/aptitud-centro/pantalla-03-asistencia-profesores/index.html" }
+    ]
+  },
+  {
+    "nombre": "Tropa Gym",
+    "categoria": "gestion",
+    "problema": "Me cuesta saber quién vino al gimnasio, quién está debiendo. No tengo una visión total del gimnasio. Pierdo horas contando la asistencia de los profes. Los registros de los pagos no coinciden.",
+    "problema_verificado": true,
+    "dolor_sintesis": "Los números no cierran entre sí.",
+    "solucion": "Asistencia, pagos y deuda que coinciden entre sí, con visión total del gimnasio en un dashboard.",
+    "resultado": "Registros de pagos y asistencia unificados — antes desalineados entre sí.",
+    "resultado_validado": false,
+    "logo": "/images/logos/tropa-gym/logo-tropa-gym.png",
+    "pantallas": [
+      { "nombre": "Dashboard", "ruta": "/mockups/tropa-gym/pantalla-01-dashboard/index.html" },
+      { "nombre": "Asistencia", "ruta": "/mockups/tropa-gym/pantalla-02-asistencia/index.html" },
+      { "nombre": "Pagos", "ruta": "/mockups/tropa-gym/pantalla-03-pagos/index.html" }
+    ]
+  }
+]

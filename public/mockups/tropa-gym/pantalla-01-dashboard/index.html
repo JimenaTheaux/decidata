@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tropa Gym — Dashboard (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,300,0..1&display=swap"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: '#0d160b',
+          foreground: '#dbe6d3',
+          surface: '#0d160b',
+          'surface-container-lowest': '#081006',
+          'surface-container-low': '#151e12',
+          'surface-container': '#192216',
+          'surface-container-high': '#232c20',
+          'surface-container-highest': '#2e372a',
+          'surface-variant': '#2e372a',
+          'on-surface': '#dbe6d3',
+          'on-surface-variant': '#bbcbb2',
+          outline: '#86957e',
+          'outline-variant': '#3d4b37',
+          'primary-fixed': '#77ff62',
+          'primary-fixed-dim': '#40e432',
+          primary: '#40e432',
+          error: '#ffb4ab',
+        },
+        fontFamily: {
+          anton: ['Anton', 'sans-serif'],
+          oswald: ['Oswald', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+        },
+        borderRadius: { card: '16px' },
+        maxWidth: { 'container-max': '1440px' },
+        spacing: { gutter: '24px' },
+      },
+    },
+  }
+</script>
+<style>
+  html, body { background: #0d160b; }
+  body { font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0.35, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .bar-tooltip { display: none; }
+  .bar-wrap:hover .bar-tooltip, .bar-wrap:focus .bar-tooltip { display: block; }
+</style>
+</head>
+<body class="bg-background text-foreground">
+
+<header class="fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between border-b border-outline-variant bg-surface/80 px-gutter backdrop-blur-md">
+  <div class="flex items-center gap-8">
+    <img src="logo.png" alt="Tropa Gym" class="h-10 w-auto" />
+    <nav class="hidden items-center gap-6 md:flex">
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-primary">Dashboard</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Alumnos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Pagos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Asistencia</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Asist. Profesores</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Cargos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Egresos</a>
+      <a href="#" class="font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] text-on-surface-variant hover:text-on-surface">Configuración</a>
+    </nav>
+  </div>
+  <button type="button" class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface">
+    <span class="hidden font-inter text-sm sm:inline">Jimena T.</span>
+    <span class="material-symbols-outlined">logout</span>
+  </button>
+</header>
+
+<main class="mx-auto max-w-container-max px-gutter pb-16 pt-24">
+
+  <h1 class="mb-6 font-oswald text-2xl font-bold uppercase tracking-[0.02em] text-on-surface">Dashboard</h1>
+
+  <div class="mb-6 flex gap-2 overflow-x-auto border-b border-outline-variant">
+    <button type="button" onclick="mostrarTab('kpi')" id="tab-kpi" class="shrink-0 border-b-2 px-4 py-3 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] transition-colors border-primary text-primary">KPI</button>
+    <button type="button" onclick="mostrarTab('resumen')" id="tab-resumen" class="shrink-0 border-b-2 px-4 py-3 font-oswald text-[13px] font-semibold uppercase tracking-[0.03em] transition-colors border-transparent text-on-surface-variant hover:text-on-surface">Resumen Mensual</button>
+  </div>
+
+  <!-- ============ TAB: KPI ============ -->
+  <div id="panel-kpi" class="flex flex-col gap-6">
+
+    <div class="flex flex-wrap items-end gap-4">
+      <div class="flex flex-col gap-1.5">
+        <label class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Período</label>
+        <div class="relative w-fit">
+          <button type="button" onclick="togglePeriodo()" class="flex w-[220px] items-center justify-between gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-inter text-sm text-on-surface outline-none focus:border-primary">
+            <span class="capitalize">agosto de 2026</span>
+            <span class="material-symbols-outlined !text-[18px] text-on-surface-variant">calendar_month</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div class="rounded-card border border-outline-variant bg-surface-container p-4">
+        <p class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Alumnos activos</p>
+        <p class="font-anton text-2xl text-on-surface">132</p>
+      </div>
+      <div class="rounded-card border border-outline-variant bg-surface-container p-4">
+        <p class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Ingresos</p>
+        <p class="font-anton text-2xl" style="color:#40e432">$2.480.000</p>
+      </div>
+      <div class="rounded-card border border-outline-variant bg-surface-container p-4">
+        <p class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Saldo a cobrar</p>
+        <p class="font-anton text-2xl text-on-surface">$186.500</p>
+      </div>
+      <div class="rounded-card border border-outline-variant bg-surface-container p-4">
+        <p class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Egresos</p>
+        <p class="font-anton text-2xl text-on-surface">$412.000</p>
+      </div>
+      <div class="rounded-card border border-outline-variant bg-surface-container p-4">
+        <p class="font-oswald text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">Ganancia neta</p>
+        <p class="font-anton text-2xl" style="color:#40e432">$2.068.000</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+
+      <!-- Trend chart: ganancia neta (diverging) -->
+      <div class="rounded-card border border-outline-variant bg-surface-container p-5">
+        <p class="mb-4 font-oswald text-[13px] font-bold uppercase tracking-[0.03em] text-on-surface">Ganancia neta por período</p>
+        <div class="mb-1 flex items-center justify-between font-inter text-xs text-on-surface-variant">
+          <span>Escala: hasta $2.068.000</span>
+          <div class="flex gap-4">
+            <span class="inline-flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-full" style="background:#40e432"></span>Positivo</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-full" style="background:#ffb4ab"></span>Negativo</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-between gap-2" style="height:240px">
+          <!-- Mar: 1.260.000 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:73px;background:#40e432"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-8 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 font-inter text-xs text-on-surface shadow-lg">$1.260.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">mar</p>
+          </div>
+          <!-- Abr: 1.510.000 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:88px;background:#40e432"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-8 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 font-inter text-xs text-on-surface shadow-lg">$1.510.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">abr</p>
+          </div>
+          <!-- May: 1.340.000 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:78px;background:#40e432"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-8 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 font-inter text-xs text-on-surface shadow-lg">$1.340.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">may</p>
+          </div>
+          <!-- Jun: -95.000 (negativo) -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:2px;background:transparent"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-b-[4px] transition-opacity hover:opacity-80" style="height:11px;background:#ffb4ab"></button>
+              </div>
+            </div>
+            <div class="bar-tooltip absolute -top-8 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 font-inter text-xs text-on-surface shadow-lg">-$95.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">jun</p>
+          </div>
+          <!-- Jul: 1.462.000 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:85px;background:#40e432"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-8 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 font-inter text-xs text-on-surface shadow-lg">$1.462.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">jul</p>
+          </div>
+          <!-- Ago: 2.068.000 (último, label fijo) -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="relative flex flex-col items-center" style="height:240px">
+              <div class="flex flex-col justify-end" style="height:120px;width:100%">
+                <button type="button" class="mx-auto w-full max-w-[24px] rounded-t-[4px] transition-opacity hover:opacity-80" style="height:120px;background:#40e432"></button>
+              </div>
+              <div class="w-full border-t border-outline-variant"></div>
+              <div class="flex flex-col" style="height:120px;width:100%"></div>
+            </div>
+            <div class="absolute -top-6 whitespace-nowrap font-inter text-[11px] font-semibold" style="color:#40e432">$2.068.000</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado evolución chart: activos vs inactivos -->
+      <div class="rounded-card border border-outline-variant bg-surface-container p-5">
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <p class="font-oswald text-[13px] font-bold uppercase tracking-[0.03em] text-on-surface">Alumnos activos vs. inactivos por período</p>
+          <div class="flex gap-4 font-inter text-xs text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full" style="background:#40e432"></span>Activos</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full" style="background:#ffb4ab"></span>Inactivos</span>
+          </div>
+        </div>
+        <p class="mb-4 font-inter text-xs text-on-surface-variant">Escala: hasta 144 alumnos</p>
+        <div class="flex items-end justify-between gap-2" style="height:140px">
+          <!-- mar: 118 activos / 21 inactivos -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:20px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:112px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-16 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-inter text-xs text-on-surface shadow-lg">
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#40e432"></span><span class="font-semibold">118</span> activos</div>
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#ffb4ab"></span><span class="font-semibold">21</span> inactivos</div>
+            </div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">mar</p>
+          </div>
+          <!-- abr: 121 / 18 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:17px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:114px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-16 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-inter text-xs text-on-surface shadow-lg">
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#40e432"></span><span class="font-semibold">121</span> activos</div>
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#ffb4ab"></span><span class="font-semibold">18</span> inactivos</div>
+            </div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">abr</p>
+          </div>
+          <!-- may: 124 / 16 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:15px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:117px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-16 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-inter text-xs text-on-surface shadow-lg">
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#40e432"></span><span class="font-semibold">124</span> activos</div>
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#ffb4ab"></span><span class="font-semibold">16</span> inactivos</div>
+            </div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">may</p>
+          </div>
+          <!-- jun: 119 / 24 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:23px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:112px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-16 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-inter text-xs text-on-surface shadow-lg">
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#40e432"></span><span class="font-semibold">119</span> activos</div>
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#ffb4ab"></span><span class="font-semibold">24</span> inactivos</div>
+            </div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">jun</p>
+          </div>
+          <!-- jul: 128 / 14 -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:13px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:121px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="bar-tooltip absolute -top-16 z-10 whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-inter text-xs text-on-surface shadow-lg">
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#40e432"></span><span class="font-semibold">128</span> activos</div>
+              <div class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full" style="background:#ffb4ab"></span><span class="font-semibold">14</span> inactivos</div>
+            </div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">jul</p>
+          </div>
+          <!-- ago: 132 / 12 (último, total fijo) -->
+          <div class="relative flex flex-1 flex-col items-center bar-wrap">
+            <div class="mx-auto flex w-full max-w-[24px] flex-col justify-end" style="height:140px">
+              <div class="w-full" style="height:11px;background:#ffb4ab;border-radius:4px 4px 0 0;margin-bottom:2px"></div>
+              <div class="w-full" style="height:125px;background:#40e432;border-radius:0"></div>
+            </div>
+            <div class="absolute -top-6 whitespace-nowrap font-inter text-[11px] font-semibold text-on-surface-variant">144 total</div>
+            <p class="mt-2 font-oswald text-[10px] uppercase tracking-[0.03em] text-on-surface-variant">ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-card border border-outline-variant bg-surface-container p-5">
+      <p class="mb-4 font-oswald text-[13px] font-bold uppercase tracking-[0.03em] text-on-surface">Top horarios con mayor ocupación</p>
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <p class="w-40 shrink-0 font-inter text-sm text-on-surface">Boxeo 19:00</p>
+          <div class="h-3 flex-1 overflow-hidden rounded-full bg-surface-container-highest"><div class="h-full rounded-full" style="width:100%;background:#40e432"></div></div>
+          <p class="w-10 shrink-0 text-right font-inter text-sm text-on-surface-variant">34</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <p class="w-40 shrink-0 font-inter text-sm text-on-surface">Funcional 08:00</p>
+          <div class="h-3 flex-1 overflow-hidden rounded-full bg-surface-container-highest"><div class="h-full rounded-full" style="width:85%;background:#40e432"></div></div>
+          <p class="w-10 shrink-0 text-right font-inter text-sm text-on-surface-variant">29</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <p class="w-40 shrink-0 font-inter text-sm text-on-surface">Muay Thai 20:00</p>
+          <div class="h-3 flex-1 overflow-hidden rounded-full bg-surface-container-highest"><div class="h-full rounded-full" style="width:79%;background:#40e432"></div></div>
+          <p class="w-10 shrink-0 text-right font-inter text-sm text-on-surface-variant">27</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <p class="w-40 shrink-0 font-inter text-sm text-on-surface">Boxeo 07:00</p>
+          <div class="h-3 flex-1 overflow-hidden rounded-full bg-surface-container-highest"><div class="h-full rounded-full" style="width:65%;background:#40e432"></div></div>
+          <p class="w-10 shrink-0 text-right font-inter text-sm text-on-surface-variant">22</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <p class="w-40 shrink-0 font-inter text-sm text-on-surface">Jiu Jitsu 18:00</p>
+          <div class="h-3 flex-1 overflow-hidden rounded-full bg-surface-container-highest"><div class="h-full rounded-full" style="width:53%;background:#40e432"></div></div>
+          <p class="w-10 shrink-0 text-right font-inter text-sm text-on-surface-variant">18</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TAB: RESUMEN MENSUAL ============ -->
+  <div id="panel-resumen" class="hidden flex-col gap-4">
+    <div class="overflow-x-auto rounded-card border border-outline-variant">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="bg-surface-container-high/50">
+            <th class="px-4 py-3 font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Concepto</th>
+            <th class="px-4 py-3 text-right font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Agosto 2026</th>
+            <th class="px-4 py-3 text-right font-oswald text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Julio 2026</th>
+          </tr>
+        </thead>
+        <tbody class="font-inter text-sm text-on-surface">
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Cuotas individuales</td><td class="px-4 py-3 text-right">$1.610.000</td><td class="px-4 py-3 text-right">$1.420.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Cuotas familiares</td><td class="px-4 py-3 text-right">$540.000</td><td class="px-4 py-3 text-right">$310.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Pagos adelantados</td><td class="px-4 py-3 text-right">$330.000</td><td class="px-4 py-3 text-right">$140.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3 font-semibold">Total ingresos</td><td class="px-4 py-3 text-right font-semibold" style="color:#40e432">$2.480.000</td><td class="px-4 py-3 text-right font-semibold">$1.870.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Alquiler</td><td class="px-4 py-3 text-right">$220.000</td><td class="px-4 py-3 text-right">$220.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Sueldos profesores</td><td class="px-4 py-3 text-right">$160.000</td><td class="px-4 py-3 text-right">$160.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3">Insumos y mantenimiento</td><td class="px-4 py-3 text-right">$32.000</td><td class="px-4 py-3 text-right">$28.000</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-3 font-semibold">Total egresos</td><td class="px-4 py-3 text-right font-semibold">$412.000</td><td class="px-4 py-3 text-right font-semibold">$408.000</td></tr>
+          <tr class="border-t border-outline-variant bg-surface-container-low"><td class="px-4 py-3 font-bold">Ganancia neta</td><td class="px-4 py-3 text-right font-bold" style="color:#40e432">$2.068.000</td><td class="px-4 py-3 text-right font-bold">$1.462.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  function mostrarTab(tab) {
+    const kpi = document.getElementById('panel-kpi')
+    const resumen = document.getElementById('panel-resumen')
+    const tabKpi = document.getElementById('tab-kpi')
+    const tabResumen = document.getElementById('tab-resumen')
+    if (tab === 'kpi') {
+      kpi.classList.remove('hidden'); kpi.classList.add('flex')
+      resumen.classList.add('hidden'); resumen.classList.remove('flex')
+      tabKpi.classList.add('border-primary', 'text-primary')
+      tabKpi.classList.remove('border-transparent', 'text-on-surface-variant')
+      tabResumen.classList.remove('border-primary', 'text-primary')
+      tabResumen.classList.add('border-transparent', 'text-on-surface-variant')
+    } else {
+      resumen.classList.remove('hidden'); resumen.classList.add('flex')
+      kpi.classList.add('hidden'); kpi.classList.remove('flex')
+      tabResumen.classList.add('border-primary', 'text-primary')
+      tabResumen.classList.remove('border-transparent', 'text-on-surface-variant')
+      tabKpi.classList.remove('border-primary', 'text-primary')
+      tabKpi.classList.add('border-transparent', 'text-on-surface-variant')
+    }
+  }
+</script>
+</body>
+</html>
