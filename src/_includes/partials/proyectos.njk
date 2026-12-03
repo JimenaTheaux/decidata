@@ -1,65 +1,31 @@
-{% from "partials/notebook-mockup.njk" import notebookMockup %}
-
-<section class="proyectos js-reveal" id="proyectos">
-  <h2 class="proyectos__title">Proyectos</h2>
-
-  <div class="proyectos__filtros" role="group" aria-label="Filtrar proyectos por categoría">
-    <button type="button" class="proyectos__filtro is-active" data-categoria="todos">Todos</button>
-    <button type="button" class="proyectos__filtro" data-categoria="gestion">Gestión</button>
-    <button type="button" class="proyectos__filtro" data-categoria="pedidos">Pedidos</button>
-  </div>
-
-  <div class="proyectos__grid">
-    {% for proyecto in proyectos %}
-    <article class="proyectos__card" data-categoria="{{ proyecto.categoria }}">
-      <div class="proyectos__mockup">
-        {{ notebookMockup(proyecto.pantallas, proyecto.nombre, loop.index) }}
+{% from "partials/dispositivos.njk" import notebook, celular %}
+{% set p0 = proyectos[0] %}
+<section class="sec" id="proyectos">
+  <div class="w">
+    <div class="hd rv"><div><span class="lbl">Proyectos</span><h2>Lo que nos dijeron. Lo que construimos.</h2></div><p>Cada frase es textual, de la primera charla con el cliente.</p></div>
+    <div class="cs">
+      <div class="cs__list" role="tablist" aria-label="Clientes" id="csL">
+        {% for p in proyectos %}
+        <button class="cs__it" role="tab" type="button" aria-selected="{{ 'true' if loop.first else 'false' }}"
+          data-nombre="{{ p.nombre_corto }}" data-rubro="{{ p.rubro }}" data-logo="{{ p.logo }}"
+          data-cita="{{ p.problema }}" data-solucion="{{ p.solucion }}" data-pantalla="{{ p.pantalla }}"
+          {% if p.pantalla_celu %}data-celu="{{ p.pantalla_celu }}" data-celu-fondo="{{ p.celu_fondo }}" data-celu-texto="{{ p.celu_texto }}"{% endif %}>
+          <img src="{{ p.logo }}" alt="" loading="lazy"><span><b>{{ p.nombre_corto }}{% if p.nuevo %}<span class="new">NUEVO</span>{% endif %}</b><small>{{ p.rubro }}</small></span><i></i>
+        </button>
+        {% endfor %}
       </div>
-
-      <div class="proyectos__titulo-fila">
-        {% if proyecto.logo %}
-          <img class="proyectos__logo" src="{{ proyecto.logo }}" alt="Logo de {{ proyecto.nombre }}" width="24" height="24" loading="lazy">
-        {% endif %}
-        <h3 class="proyectos__nombre">{{ proyecto.nombre }}</h3>
-      </div>
-
-      <p class="proyectos__resumen"><em>&ldquo;{{ proyecto.dolor_sintesis }}&rdquo;</em> → {{ proyecto.resultado }}</p>
-
-      <button type="button" class="proyectos__detalle-link"
-        data-proyecto-detalle
-        data-nombre="{{ proyecto.nombre }}"
-        data-logo="{{ proyecto.logo }}"
-        data-problema="{{ proyecto.problema }}"
-        data-solucion="{{ proyecto.solucion }}"
-        data-resultado="{{ proyecto.resultado }}">Ver caso completo →</button>
-    </article>
-    {% endfor %}
-  </div>
-
-  <div class="proyectos__modal" data-proyecto-modal hidden>
-    <div class="proyectos__modal-fondo" data-proyecto-modal-cerrar></div>
-    <div class="proyectos__modal-contenido" role="dialog" aria-modal="true" aria-labelledby="proyectos-modal-nombre">
-      <button type="button" class="proyectos__modal-cerrar" data-proyecto-modal-cerrar aria-label="Cerrar detalle">&times;</button>
-      <div class="proyectos__modal-titulo-fila">
-        <img class="proyectos__modal-logo" data-proyecto-modal-logo src="" alt="" width="40" height="40" hidden>
-        <h3 id="proyectos-modal-nombre" data-proyecto-modal-nombre></h3>
-      </div>
-      <div class="proyectos__modal-bloque proyectos__modal-bloque--problema">
-        <p class="proyectos__modal-etiqueta">Problema</p>
-        <p data-proyecto-modal-problema></p>
-      </div>
-      <div class="proyectos__modal-bloque">
-        <p class="proyectos__modal-etiqueta">Solución</p>
-        <p data-proyecto-modal-solucion></p>
-      </div>
-      <div class="proyectos__modal-bloque proyectos__modal-bloque--resultado" data-proyecto-modal-resultado-bloque>
-        <p class="proyectos__modal-etiqueta">Resultado</p>
-        <p data-proyecto-modal-resultado></p>
+      <div>
+        <div class="stage" id="stage">
+          <div class="stage__b"><span class="lbl">Antes · primera charla</span><blockquote id="q">{{ p0.problema }}</blockquote><cite id="qc"><img src="{{ p0.logo }}" alt="">{{ p0.nombre_corto }} · {{ p0.rubro }}</cite></div>
+          <div class="stage__a"><div class="dev">
+            {{ notebook("", "", "lapA") }}
+            {{ celular("", "", p0.celu_fondo, p0.celu_texto, "phA") }}
+          </div></div>
+          <div class="stage__edge"></div>
+          <div class="tg" role="group" aria-label="Ver antes o después"><span class="tg__th" id="th"></span><button type="button" id="bA" aria-pressed="true">Antes</button><button type="button" id="bD" aria-pressed="false">Con deciDATA</button></div>
+        </div>
+        <div class="sol"><span class="lbl">Con deciDATA →</span><p id="sol">{{ p0.solucion }}</p></div>
       </div>
     </div>
   </div>
 </section>
-
-<script src="/js/proyectos-filtro.js" defer></script>
-<script src="/js/notebook-mockup.js" defer></script>
-<script src="/js/proyectos-detalle.js" defer></script>

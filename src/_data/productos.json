@@ -1,0 +1,23 @@
+[
+  {
+    "nombre": "Parte",
+    "estado": "disponible",
+    "firma": "Parte x deciDATA",
+    "descripcion": "Tu gimnasio, en una parte. Cobros, turnos, asistencias y la app de tus alumnos.",
+    "color": "#C2410C",
+    "fondo": "#FAEEE6",
+    "pantalla": "/images/productos/parte-demo.jpg",
+    "pantalla_celu": "/images/productos/parte-app-mob.jpg",
+    "celu_fondo": "#F7F4EF",
+    "demo": "https://parte.net.ar/demo",
+    "sitio": "https://parte.net.ar"
+  },
+  {
+    "nombre": "Ronda",
+    "estado": "proximamente",
+    "firma": "Ronda x deciDATA",
+    "descripcion": "Cada visita, registrada. Cada puesto, a la vista. Inspecciones para municipios.",
+    "isotipo": "/images/productos/ronda-isotipo.svg",
+    "isotipo_provisorio": true
+  }
+]

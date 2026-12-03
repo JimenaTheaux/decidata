@@ -1,34 +1,13 @@
-<section class="sobre-nosotros js-reveal" id="sobre-nosotros">
-  <div class="sobre-nosotros__perfil">
-    <img class="sobre-nosotros__foto" src="/images/team/jimena-theaux.jpg" alt="Jimena Theaux, fundadora de deciDATA" width="160" height="160" loading="lazy">
-
-    <div class="sobre-nosotros__contenido">
-      <h2 class="sobre-nosotros__nombre">Jimena Theaux. Fundadora de deciDATA.</h2>
-      <p class="sobre-nosotros__bio">Empecé transformando la gestión de un emprendimiento familiar, y hoy ya son más de 8 pymes que trabajan conmigo ordenando su información y tomando decisiones basadas en datos.</p>
-
-      <ul class="sobre-nosotros__skills">
-        <li>Análisis de datos</li>
-        <li>Desarrollo a medida</li>
-        <li>Dashboards</li>
-        <li>Software</li>
-      </ul>
+{% set f = sitio.fundadora %}
+<section class="sec" id="nosotros" style="padding-top:0">
+  <div class="w">
+    <div class="fd rv">
+      <figure class="fd__ph"><img src="{{ f.foto }}" alt="Jimena Theaux trabajando en su escritorio de deciDATA" loading="lazy"></figure>
+      <div class="fd__t">
+        <div class="fd__in"><span class="lbl">Quién está detrás</span><h2>{{ f.nombre }}</h2><p class="bio">{{ f.bio }}</p>
+          <ul class="pills">{% for h in f.habilidades %}<li>{{ h }}</li>{% endfor %}</ul></div>
+        <div class="fd__v">{% for v in f.valores %}<div><b>{{ v.titulo }}</b><span>{{ v.texto }}</span></div>{% endfor %}</div>
+      </div>
     </div>
-  </div>
-
-  <div class="sobre-nosotros__propuesta">
-    <article class="sobre-nosotros__valor">
-      <h3 class="sobre-nosotros__valor-titulo">Vendemos un propósito</h3>
-      <p class="sobre-nosotros__valor-texto">Promover la toma de decisiones basadas en datos, no "otro sistema más".</p>
-    </article>
-
-    <article class="sobre-nosotros__valor">
-      <h3 class="sobre-nosotros__valor-titulo">Casos reales</h3>
-      <p class="sobre-nosotros__valor-texto">Cada proyecto en este sitio es un cliente real con su sistema terminado.</p>
-    </article>
-
-    <article class="sobre-nosotros__valor">
-      <h3 class="sobre-nosotros__valor-titulo">Cercanía</h3>
-      <p class="sobre-nosotros__valor-texto">Consulta y seguimiento directo por WhatsApp.</p>
-    </article>
   </div>
 </section>

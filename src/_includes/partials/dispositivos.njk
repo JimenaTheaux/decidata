@@ -1,0 +1,16 @@
+{#- Mockups realistas reutilizables. Notebook: el sistema ocupa la pantalla completa. Celular: marco fino, isla y barra de estado. -#}
+{% macro notebook(src, alt, id="", lazy=true) %}
+<div class="lap">
+  <div class="lap__lid"><div class="lap__win"><div class="lap__vp"{% if id %} id="{{ id }}"{% endif %}>{% if src %}<img src="{{ src }}" alt="{{ alt }}" width="1280" height="800"{% if lazy %} loading="lazy"{% endif %}>{% endif %}</div></div></div>
+  <div class="lap__base"></div><div class="lap__sh"></div>
+</div>
+{% endmacro %}
+
+{% macro celular(src, alt, fondo="#FFFFFF", texto="#111111", id="", clase="", lazy=true) %}
+<div class="ph {{ clase }}"{% if id %} id="{{ id }}"{% endif %} style="--sb:{{ fondo or '#FFFFFF' }};--sbc:{{ texto or '#111111' }}">
+  <div class="ph__in"><div class="ph__vp">
+    <div class="ph__sb" aria-hidden="true"><span>9:41<span class="ic"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3.5" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="2" fill="currentColor" stroke="none"/><path d="M24.5 4v4" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg></span></span></div>
+    <div class="ph__scr">{% if src %}<img src="{{ src }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %}>{% endif %}</div>
+  </div></div>
+</div>
+{% endmacro %}

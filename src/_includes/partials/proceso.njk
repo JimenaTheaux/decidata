@@ -1,22 +1,8 @@
-<section class="proceso js-reveal" id="proceso">
-  <h2 class="proceso__title">Proceso</h2>
-
-  <ol class="proceso__timeline">
-    <li class="proceso__paso">
-      <span class="proceso__numero">01</span>
-      <h3 class="proceso__nombre">Diagnóstico</h3>
-    </li>
-    <li class="proceso__paso">
-      <span class="proceso__numero">02</span>
-      <h3 class="proceso__nombre">Propuesta</h3>
-    </li>
-    <li class="proceso__paso">
-      <span class="proceso__numero">03</span>
-      <h3 class="proceso__nombre">Desarrollo</h3>
-    </li>
-    <li class="proceso__paso">
-      <span class="proceso__numero">04</span>
-      <h3 class="proceso__nombre">Entrega</h3>
-    </li>
-  </ol>
+<section class="sec" id="proceso" style="padding-top:0">
+  <div class="w">
+    <div class="hd rv"><div><span class="lbl">Proceso</span><h2>Del dato disperso a la decisión.</h2></div></div>
+    <div class="pp">
+      {% for p in sitio.proceso %}<div><span class="n">{{ p.paso }}</span><h3>{{ p.titulo }}</h3><p>{{ p.texto }}</p><span class="out">{{ p.entrega }}</span></div>{% endfor %}
+    </div>
+  </div>
 </section>

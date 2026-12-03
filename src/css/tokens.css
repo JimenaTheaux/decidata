@@ -1,23 +1,12 @@
-:root {
-  /* Color — negro/blanco de alto contraste + acento único */
-  --black: #0D0D0D;
-  --white: #FFFFFF;
-  --gray-50: #F7F7F5;
-  --gray-200: #E4E4E2;
-  --gray-600: #6B6B6B;
-  --accent: #469A96;
-  --accent-dark: #2D706D;
+/* Tokens deciDATA — paleta oficial, tipografía y movimiento */
+:root{
+  /* radios */
+  --r-sm:6px; --r-md:12px; --r-lg:22px; --r-pill:999px;
 
-  /* Tipografía */
-  --font-sans: "Jost", sans-serif;
-  --font-mono: "DM Mono", monospace;
-
-  /* Radios — 8–12px, pill solo en chips/badges */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-pill: 999px;
-
-  /* Sombras — mínimas o ninguna */
-  --shadow-none: none;
-  --shadow-minimal: 0 1px 2px rgba(13, 13, 13, 0.08);
+  --primary:#4F8F6F; --primary-dk:#3E7559; --secondary:#EAF3EE; --accent:#CFE3D8;
+  --texto:#252A28; --bg:#F7F9F8; --blanco:#FFFFFF; --muted:#6B726E; --borde:#E2E8E4;
+  --papel:#EFEDE8; --papel-tx:#3A332C; --papel-mu:#7A6E62;
+  --fd:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --f:"Instrument Sans",ui-sans-serif,system-ui,sans-serif; --m:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.15,1); --spring:cubic-bezier(.3,1.3,.5,1);
+  color-scheme:light;
 }

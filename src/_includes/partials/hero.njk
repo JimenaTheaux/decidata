@@ -1,13 +1,25 @@
-<section class="hero js-reveal" id="que-hacemos">
-  <div class="hero__overlay"></div>
-
-  <div class="hero__content">
-    <h1 class="hero__title">Promovemos decisiones basadas en <span class="hero__title-accent">datos</span>.</h1>
-    <p class="hero__subtitle">Sistemas de gestión a medida para pymes que hoy improvisan con papel, WhatsApp y Excel.</p>
-
-    <div class="hero__ctas">
-      <a class="hero__cta hero__cta--primary" href="#proyectos">Ver proyectos</a>
-      <a class="hero__cta hero__cta--secondary" href="https://wa.me/5493525529966" target="_blank" rel="noopener">Hablemos</a>
+<section class="hz" id="inicio">
+  <div class="w hz__g">
+    <div class="hz__t">
+      <div>
+        <span class="lbl">Sistemas de gestión a medida para pymes</span>
+        <h1>Tener datos no alcanza. Hay que poder <em>usarlos</em>.</h1>
+        <p class="sub">Esto es lo que nos dicen las pymes al llegar. Lo ordenamos en un sistema hecho para tu negocio, para que veas qué pasa y decidas.</p>
+        <div class="hz__cta"><a class="btn btn--p" href="#hablemos">Hablemos</a><a class="btn btn--s" href="#proyectos">Ver proyectos</a></div>
+      </div>
+      <div class="stats">{% for s in sitio.stats %}<div><b>{{ s.valor }}</b><span>{{ s.texto }}</span></div>{% endfor %}</div>
+    </div>
+    <div class="st" id="st">
+      <div class="st__top"><span class="st__phase"><i></i><span id="phase">Frases reales de clientes</span></span><button class="re" id="re" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Repetir</button></div>
+      <p class="st__big" id="big" aria-live="polite"></p>
+      <div class="caos" id="caos" role="img" aria-label="Frases reales de clientes que se ordenan en un gráfico de barras: dato disperso, orden, análisis, decisión">
+        <div class="caos__grid"></div>
+        {% for f in sitio.frases_hero %}<div class="caos__c {{ f.tipo }}"><span>{{ f.texto }}</span></div>{% endfor %}
+      </div>
+      <div class="caos__l" id="caosL"><span>Dato disperso</span><span>Orden</span><span>Análisis</span><span>Decisión</span></div>
     </div>
   </div>
+  <div class="mq" aria-label="Clientes"><div class="mq__t">
+    {% for r in [0, 1] %}{% for p in proyectos %}<img src="{{ p.logo }}" alt="{{ p.nombre_corto if r == 0 else '' }}"{% if r == 1 %} aria-hidden="true"{% endif %} loading="lazy" class="mq__{{ p.nombre_corto | lower | replace(' ', '-') | replace('í','i') }}">{% endfor %}{% endfor %}
+  </div></div>
 </section>

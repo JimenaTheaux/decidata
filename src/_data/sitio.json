@@ -1,0 +1,56 @@
+{
+  "whatsapp": "https://wa.me/5493525414524",
+  "instagram": "https://instagram.com/decidata.soluciones",
+  "instagram_usuario": "@decidata.soluciones",
+  "formspree": "https://formspree.io/f/xljrynle",
+  "stats": [
+    { "valor": "8", "texto": "pymes con su sistema" },
+    { "valor": "5", "texto": "rubros" },
+    { "valor": "2", "texto": "productos propios" }
+  ],
+  "frases_hero": [
+    { "texto": "Estoy a ciegas.", "tipo": "papel" },
+    { "texto": "No sé quién me debe.", "tipo": "whatsapp" },
+    { "texto": "4 excel distintos", "tipo": "excel" },
+    { "texto": "Tengo que ver todo en el WhatsApp.", "tipo": "whatsapp" },
+    { "texto": "No sé cuánto vendimos", "tipo": "papel" },
+    { "texto": "No tengo el balance del negocio.", "tipo": "" },
+    { "texto": "Escribo el pedido en un excel", "tipo": "excel" },
+    { "texto": "Los registros de los pagos no coinciden.", "tipo": "" },
+    { "texto": "tengo alumnos duplicados", "tipo": "excel" },
+    { "texto": "No sabemos si el alumno fue", "tipo": "whatsapp" },
+    { "texto": "Pierdo horas contando la asistencia", "tipo": "papel" },
+    { "texto": "Yo no estoy nunca en el local", "tipo": "" },
+    { "texto": "Pedidos anclados en WhatsApp.", "tipo": "whatsapp" },
+    { "texto": "El sistema que tenemos ya no me resuelve", "tipo": "papel" },
+    { "texto": "Sin números claros para decidir.", "tipo": "" }
+  ],
+  "fotos": [
+    { "src": "/images/fotos/foto-viri-carga.jpg", "alt": "Carga de productos en la compu de Virikyna", "pie": "Virikyna · Carga de stock", "logo": "/images/logos/virikyna/logo-virikyna.png", "foco": "40% 30%" },
+    { "src": "/images/fotos/foto-tropa-checkin.jpg", "alt": "Alumno marcando asistencia con su DNI en la tablet de Tropa Gym", "pie": "Tropa · Check-in por DNI", "logo": "/images/logos/tropa-gym/logo-tropa-gym.png", "foco": "50% 60%" },
+    { "src": "/images/fotos/foto-viri-scanner.jpg", "alt": "Escaneando el código de barras de un juguete con el celular", "pie": "Virikyna · Escáner en el celu", "logo": "/images/logos/virikyna/logo-virikyna.png", "foco": "62% 50%" },
+    { "src": "/images/fotos/foto-aptitud-4.jpg", "alt": "Check-in por DNI en la tablet de Aptitud Centro", "pie": "Aptitud · Check-in", "logo": "/images/logos/aptitud-centro/logo-aptitud-centro.png", "foco": "50% 50%" },
+    { "texto": "Del cuaderno a la tablet.", "bajada": "Carga inicial, capacitación y soporte por WhatsApp." },
+    { "src": "/images/fotos/foto-tropa-panel.jpg", "alt": "Panel de alumnos de Tropa Gym en la compu del gimnasio", "pie": "Tropa · Panel de alumnos", "logo": "/images/logos/tropa-gym/logo-tropa-gym.png", "foco": "50% 55%" },
+    { "src": "/images/fotos/foto-viri-celu.jpg", "alt": "Cargando un producto nuevo desde el celular", "pie": "Virikyna · Inventario en el celu", "logo": "/images/logos/virikyna/logo-virikyna.png", "foco": "55% 45%" },
+    { "src": "/images/fotos/foto-aptitud-3.jpg", "alt": "Recepción de Aptitud Centro con el sistema abierto", "pie": "Aptitud · Recepción", "logo": "/images/logos/aptitud-centro/logo-aptitud-centro.png", "foco": "50% 50%" },
+    { "src": "/images/fotos/foto-aptitud-1.jpg", "alt": "Revisando la tablet en el mostrador de Aptitud Centro", "pie": "Aptitud · Mostrador", "logo": "/images/logos/aptitud-centro/logo-aptitud-centro.png", "foco": "60% 50%" }
+  ],
+  "proceso": [
+    { "paso": "Paso 1 · Dato disperso", "titulo": "Diagnóstico", "texto": "Escuchamos cómo trabajás hoy y anotamos el problema con tus palabras.", "entrega": "Te llevás: el mapa del problema" },
+    { "paso": "Paso 2 · Orden", "titulo": "Propuesta", "texto": "Módulos, fases y presupuesto cerrado, por escrito.", "entrega": "Te llevás: alcance y precio" },
+    { "paso": "Paso 3 · Análisis", "titulo": "Desarrollo", "texto": "Construimos por fases y validás cada pantalla antes de seguir.", "entrega": "Te llevás: avances por WhatsApp" },
+    { "paso": "Paso 4 · Decisión", "titulo": "Entrega", "texto": "Carga inicial, capacitación y soporte mensual.", "entrega": "Te llevás: el sistema en uso" }
+  ],
+  "fundadora": {
+    "nombre": "Jimena Theaux. Fundadora de deciDATA.",
+    "bio": "Empecé transformando la gestión de un emprendimiento familiar, y hoy ya son más de 8 pymes que trabajan conmigo ordenando su información y tomando decisiones basadas en datos.",
+    "foto": "/images/team/jimena-theaux.jpg",
+    "habilidades": ["Análisis de datos", "Desarrollo a medida", "Dashboards", "Software"],
+    "valores": [
+      { "titulo": "Vendemos un propósito", "texto": "Promover la toma de decisiones basadas en datos, no \"otro sistema más\"." },
+      { "titulo": "Casos reales", "texto": "Cada proyecto en este sitio es un cliente real con su sistema terminado." },
+      { "titulo": "Cercanía", "texto": "Consulta y seguimiento directo por WhatsApp." }
+    ]
+  }
+}

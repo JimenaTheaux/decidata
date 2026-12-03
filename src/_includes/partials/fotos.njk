@@ -1,0 +1,11 @@
+<section class="sec" id="en-uso" style="padding-top:0">
+  <div class="w">
+    <div class="hd rv"><div><span class="lbl">En uso</span><h2>En el mostrador, todos los días.</h2></div><div class="nav2"><button type="button" aria-label="Foto anterior" data-f="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Foto siguiente" data-f="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="fotos" id="fts" tabindex="0" aria-label="Fotos del sistema en uso">
+      {% for f in sitio.fotos %}
+      {% if f.texto %}<div class="txt"><b>{{ f.texto }}</b><span>{{ f.bajada }}</span></div>
+      {% else %}<figure><img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy" style="object-position:{{ f.foco }}"><figcaption><img src="{{ f.logo }}" alt="">{{ f.pie }}</figcaption></figure>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,4 +1,16 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "_site"
+  "outputDirectory": "_site",
+  "redirects": [
+    {
+      "source": "/prototipos",
+      "destination": "/#productos",
+      "permanent": true
+    },
+    {
+      "source": "/prototipos/",
+      "destination": "/#productos",
+      "permanent": true
+    }
+  ]
 }

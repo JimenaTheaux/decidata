@@ -1,26 +1,19 @@
-<section class="contacto js-reveal" id="contacto">
-  <div class="contacto__intro">
-    <h2 class="contacto__title">Contacto</h2>
-    <p class="contacto__subtitle">Contanos qué necesitás gestionar y vemos cómo resolverlo.</p>
-    <a class="contacto__whatsapp" href="https://wa.me/5493525529966" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+<section class="w" id="hablemos">
+  <div class="cta rv">
+    <div class="cta__t">
+      <span class="lbl">Hablemos</span>
+      <h2>¿Tu sistema ya te quedó chico?</h2>
+      <p>Contanos qué querés ordenar. La primera charla es para entender tu negocio.</p>
+      <a class="btn btn--w" href="{{ sitio.whatsapp }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </div>
+    <form class="cta__f js-form" id="contacto-form" action="{{ sitio.formspree }}" method="POST">
+      <input type="hidden" name="_subject" value="Nuevo contacto desde decidata.com.ar">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="c-nombre">Nombre</label><input id="c-nombre" type="text" name="nombre" autocomplete="name" required>
+      <label for="c-medio">Email o teléfono</label><input id="c-medio" type="text" name="contacto" required>
+      <label for="c-msj">Qué querés ordenar</label><textarea id="c-msj" name="mensaje" rows="3" required></textarea>
+      <button class="btn btn--w" type="submit" data-ok="Enviar">Enviar</button>
+      <p class="form__estado" role="status" aria-live="polite" hidden></p>
+    </form>
   </div>
-
-  <form class="contacto__form" id="contacto-form" action="https://formspree.io/f/xljrynle" method="POST">
-    <input type="hidden" name="_subject" value="Nuevo contacto desde decidata.com.ar">
-    <input class="contacto__honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <label class="contacto__label" for="contacto-nombre">Nombre</label>
-    <input class="contacto__input" type="text" id="contacto-nombre" name="nombre" required>
-
-    <label class="contacto__label" for="contacto-medio">Email o teléfono</label>
-    <input class="contacto__input" type="text" id="contacto-medio" name="contacto" required>
-
-    <label class="contacto__label" for="contacto-mensaje">Mensaje</label>
-    <textarea class="contacto__input" id="contacto-mensaje" name="mensaje" rows="4" required></textarea>
-
-    <button class="contacto__submit" type="submit">Enviar</button>
-    <p class="contacto__estado" data-contacto-estado role="status" aria-live="polite" hidden></p>
-  </form>
 </section>
-
-<script src="/js/contacto-form.js" defer></script>

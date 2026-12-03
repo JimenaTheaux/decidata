@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
   <title>{{ title or "deciDATA" }}</title>
   <meta name="description" content="{{ description or 'deciDATA — sistemas de gestión a medida para pymes que hoy improvisan con papel, WhatsApp y Excel. Promovemos decisiones basadas en datos.' }}">
 
@@ -33,7 +34,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main.css">
 
   <script type="text/javascript">
@@ -47,7 +48,7 @@
 <body>
   {{ content | safe }}
   {% include "partials/whatsapp-flotante.njk" %}
-  <script src="/js/nav-drawer.js" defer></script>
-  <script src="/js/scroll-reveal.js" defer></script>
+  <script src="/js/sitio.js" defer></script>
+  <script src="/js/formularios.js" defer></script>
 </body>
 </html>

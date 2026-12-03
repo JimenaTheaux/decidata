@@ -1,0 +1,34 @@
+{% from "partials/dispositivos.njk" import notebook, celular %}
+<section class="sec" id="productos" style="padding-top:0">
+  <div class="w">
+    <div class="hd rv"><div><span class="lbl">Productos</span><h2>Y productos propios.</h2></div></div>
+    <div class="pr">
+      {% for p in productos %}
+      {% if p.estado == "disponible" %}
+      <article class="pc rv" style="background:{{ p.fondo }}">
+        <div class="row"><b>Disponible</b><span>{{ p.firma }}</span></div>
+        <h3>{{ p.nombre }}</h3><p>{{ p.descripcion }}</p>
+        <div class="pc__dev">
+          {{ notebook(p.pantalla, "Panel de " + p.nombre + " en la compu") }}
+          {{ celular(p.pantalla_celu, "App del alumno de " + p.nombre + " en el celular", p.celu_fondo) }}
+        </div>
+        <div class="pc__cta"><a class="btn btn--p" style="background:{{ p.color }}" href="{{ p.demo }}" target="_blank" rel="noopener">Probar la demo</a><a class="btn btn--s" style="background:#fff;color:{{ p.color }}" href="{{ p.sitio }}" target="_blank" rel="noopener">{{ p.sitio | replace("https://", "") }}</a></div>
+      </article>
+      {% else %}
+      <article class="pc rv">
+        <div class="row"><b>Próximamente</b><span>{{ p.firma }}</span></div>
+        <h3>{{ p.nombre }}</h3><p>{{ p.descripcion }}</p>
+        <div class="ronda"><img src="{{ p.isotipo }}" alt="Isotipo de {{ p.nombre }}{% if p.isotipo_provisorio %} (provisorio){% endif %}"></div>
+        <form class="wl js-form" action="{{ sitio.formspree }}" method="POST">
+          <input type="hidden" name="_subject" value="Lista de espera {{ p.nombre }}">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="wl-{{ loop.index }}" class="sr">Email</label><input id="wl-{{ loop.index }}" type="email" name="email" placeholder="Tu email" required>
+          <button class="btn btn--p" type="submit" data-ok="Anotado">Avisame</button>
+          <p class="form__estado" role="status" aria-live="polite" hidden></p>
+        </form>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
