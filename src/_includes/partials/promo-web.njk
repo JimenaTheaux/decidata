@@ -1,0 +1,21 @@
+{#- Cartel de la promo de páginas web. Se muestra una vez por visita y solo hasta sitio.promo_web.activa_hasta (lo controla sitio.js). -#}
+{% from "partials/dispositivos.njk" import celular %}
+{%- set wa = sitio.whatsapp + "?text=" + (sitio.promo_web.wa_texto | urlencode) -%}
+<div class="pm" id="pm" data-hasta="{{ sitio.promo_web.activa_hasta }}" role="dialog" aria-modal="true" aria-labelledby="pm-t" hidden>
+  <div class="pm__bg" data-pm-cerrar></div>
+  <div class="pm__card">
+    <button class="pm__x" type="button" aria-label="Cerrar" data-pm-cerrar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img class="pm__logo" src="/images/logo-decidata.png" alt="deciDATA" width="30" height="36">
+    <span class="pm__tag">{{ sitio.promo_web.etiqueta }}</span>
+    <h2 id="pm-t" class="pm__t"><span>Tu página web por</span> <b>{{ sitio.promo_web.precio }}</b></h2>
+    <div class="pm__vis" aria-hidden="true">
+      <div class="pm__arbol"><i class="pm__estrella"></i><i></i><i></i><i></i><i></i><i></i><i class="pm__tronco"></i></div>
+      {{ celular("/images/web/ctr-landing-mob.jpg", "", "#252525", "#FFFFFF", "", "pm__ph", false) }}
+    </div>
+    <p class="pm__dias js-dias"></p>
+    <div class="pm__cta">
+      <a class="btn btn--p" href="{{ wa }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <a class="btn btn--s" href="/#paginas-web" data-pm-cerrar>Ver qué incluye</a>
+    </div>
+  </div>
+</div>

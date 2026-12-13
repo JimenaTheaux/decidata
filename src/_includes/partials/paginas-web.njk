@@ -1,0 +1,34 @@
+{% from "partials/dispositivos.njk" import celular %}
+{%- set wa = sitio.whatsapp + "?text=" + (sitio.promo_web.wa_texto | urlencode) -%}
+<section class="sec" id="paginas-web" style="padding-top:0">
+  <div class="w">
+    <div class="hd rv"><div><span class="lbl">Nuevo servicio</span><h2>Tu página web, con tu identidad.</h2></div><p>Estilo landing: una sola página con un objetivo. Que quien llega te escriba, te compre o reserve.</p></div>
+    <div class="pw">
+      <article class="pw__info rv">
+        <div class="pw__promo js-promo" data-hasta="{{ sitio.promo_web.activa_hasta }}">
+          <span class="pw__tag">{{ sitio.promo_web.etiqueta }}</span>
+          <p class="pw__precio">Tu página web por <b>{{ sitio.promo_web.precio }}</b></p>
+          <span class="pw__dias js-dias"></span>
+        </div>
+        <ol class="pw__list">
+          <li><span>01</span>Diseño con tu identidad: tus colores, tu letra, tu tono.</li>
+          <li><span>02</span>Pensada primero para el celu.</li>
+          <li><span>03</span>Botón directo a tu WhatsApp.</li>
+          <li><span>04</span>Lista para aparecer en Google.</li>
+        </ol>
+        <p class="pw__sirve">Sirve para tener un link en la bio de Instagram, mostrar lo que hacés, tus precios o tus horarios, y que te escriban con un toque. Si ya tenés sistema, la conectamos: un botón y entran a tu app.</p>
+        <div class="pc__cta"><a class="btn btn--p" href="{{ wa }}" target="_blank" rel="noopener">Quiero mi página web</a></div>
+      </article>
+      <article class="pw__caso rv">
+        <div class="row"><b>Caso real</b><span>Contrología VIP · Colonia Caroya</span></div>
+        <h3>Le entregamos su sistema. Y le regalamos la página web.</h3>
+        <p>17 años de gimnasio, por primera vez en la web. Clases, horarios y ubicación a un toque, un botón para escribir por WhatsApp y otro para entrar a la app.</p>
+        <div class="pw__dev">
+          {{ celular("/images/web/ctr-landing-mob.jpg", "Página web de Contrología VIP en el celular", "#252525", "#FFFFFF") }}
+          {{ celular("/images/web/ctr-horarios-mob.jpg", "Horarios de Contrología VIP en su página web", "#EFEDE8", "#111111") }}
+        </div>
+        <span class="pw__nota">Siempre con la estética del cliente. Nosotros le damos el detalle.</span>
+      </article>
+    </div>
+  </div>
+</section>

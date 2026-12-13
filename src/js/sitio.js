@@ -151,6 +151,42 @@
     });
   }
 
+
+  /* ---------- promo páginas web: precio visible y cartel solo hasta la fecha ---------- */
+  var diasTxt = function (hasta) {
+    var d = Math.ceil((hasta - Date.now()) / 864e5);
+    return d <= 1 ? "Último día de la promo" : "Quedan " + d + " días de promo";
+  };
+  document.querySelectorAll(".js-promo").forEach(function (el) {
+    var h = Date.parse(el.dataset.hasta);
+    if (!(Date.now() < h)) { el.hidden = true; return; }
+    var d = el.querySelector(".js-dias"); if (d) d.textContent = diasTxt(h);
+  });
+  var pm = $("pm");
+  if (pm) {
+    var hasta = Date.parse(pm.dataset.hasta), visto = false, previo = null;
+    try { visto = sessionStorage.getItem("dd-promo-web") === "1"; } catch (e) {}
+    var forzar = /[?&]promo\b/.test(location.search);
+    var cerrar = function () {
+      pm.classList.remove("on");
+      setTimeout(function () { pm.hidden = true; }, reduce ? 0 : 400);
+      document.removeEventListener("keydown", esc);
+      if (previo && previo.focus) previo.focus();
+    };
+    var esc = function (e) { if (e.key === "Escape") cerrar(); };
+    var abrir = function () {
+      previo = document.activeElement;
+      pm.querySelector(".js-dias").textContent = diasTxt(hasta);
+      pm.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pm.classList.add("on"); }); });
+      pm.querySelector(".pm__x").focus({ preventScroll: true });
+      document.addEventListener("keydown", esc);
+      try { sessionStorage.setItem("dd-promo-web", "1"); } catch (e) {}
+    };
+    pm.querySelectorAll("[data-pm-cerrar]").forEach(function (b) { b.addEventListener("click", cerrar); });
+    if (Date.now() < hasta && (forzar || !visto)) setTimeout(abrir, forzar ? 300 : 2500);
+  }
+
   /* ---------- nav y revelado ---------- */
   var top = $("top");
   if (top) addEventListener("scroll", function () { top.classList.toggle("sc", scrollY > 10); }, { passive: true });

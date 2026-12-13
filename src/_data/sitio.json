@@ -3,6 +3,12 @@
   "instagram": "https://instagram.com/decidata.soluciones",
   "instagram_usuario": "@decidata.soluciones",
   "formspree": "https://formspree.io/f/xljrynle",
+  "promo_web": {
+    "activa_hasta": "2027-01-01T00:00:00-03:00",
+    "etiqueta": "Precio promocional de fin de año",
+    "precio": "$99 mil",
+    "wa_texto": "Hola deciDATA! Quiero mi página web con la promo de fin de año."
+  },
   "stats": [
     { "valor": "8", "texto": "pymes con su sistema" },
     { "valor": "5", "texto": "rubros" },
