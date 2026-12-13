@@ -1,4 +1,4 @@
-{% from "partials/dispositivos.njk" import celular %}
+{% from "partials/dispositivos.njk" import notebook, celular %}
 {%- set wa = sitio.whatsapp + "?text=" + (sitio.promo_web.wa_texto | urlencode) -%}
 <section class="sec" id="paginas-web" style="padding-top:0">
   <div class="w">
@@ -24,7 +24,7 @@
         <h3>Le entregamos su sistema. Y le regalamos la página web.</h3>
         <p>17 años de gimnasio, por primera vez en la web. Clases, horarios y ubicación a un toque, un botón para escribir por WhatsApp y otro para entrar a la app.</p>
         <div class="pw__dev">
-          {{ celular("/images/web/ctr-landing-mob.jpg", "Página web de Contrología VIP en el celular", "#252525", "#FFFFFF") }}
+          {{ notebook("/images/web/ctr-landing-desk.jpg", "Encabezado de la página web de Contrología VIP en la compu") }}
           {{ celular("/images/web/ctr-horarios-mob.jpg", "Horarios de Contrología VIP en su página web", "#EFEDE8", "#111111") }}
         </div>
         <span class="pw__nota">Siempre con la estética del cliente. Nosotros le damos el detalle.</span>

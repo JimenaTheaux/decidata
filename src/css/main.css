@@ -289,9 +289,8 @@ section{overflow-x:clip;scroll-margin-top:72px}
 .pw__caso .row b{font:600 13px var(--f);text-transform:none;letter-spacing:0;color:#1E1F1E;background:#D4AF61;border-radius:999px;padding:6px 12px}
 .pw__caso h3{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.02}
 .pw__caso p{color:#B8B4AC}
-.pw__dev{display:flex;justify-content:center;gap:6%;padding:18px 0 6px}
-.pw__dev .ph{width:min(40%,230px);--phw:200px}
-.pw__dev .ph:nth-child(2){transform:translateY(28px)}
+.pw__dev{position:relative;padding:14px 12% 8% 0}
+.pw__dev .ph{position:absolute;right:0;bottom:-2%;width:24%;--phw:160px}
 .pw__nota{font:500 12px var(--m);letter-spacing:.04em;color:#8E8A83;margin-top:20px}
 
 /* cartel promo */
