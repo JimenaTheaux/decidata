@@ -19,6 +19,7 @@
       <div class="caos__l" id="caosL"><span>Dato disperso</span><span>Orden</span><span>Análisis</span><span>Decisión</span></div>
     </div>
   </div>
+  <a class="hz__down" href="#proyectos">Mirá lo que construimos <span aria-hidden="true">↓</span></a>
   <div class="mq" aria-label="Clientes"><div class="mq__t">
     {% for r in [0, 1] %}{% for p in proyectos %}<img src="{{ p.logo }}" alt="{{ p.nombre_corto if r == 0 else '' }}"{% if r == 1 %} aria-hidden="true"{% endif %} loading="lazy" class="mq__{{ p.nombre_corto | lower | replace(' ', '-') | replace('í','i') }}">{% endfor %}{% endfor %}
   </div></div>

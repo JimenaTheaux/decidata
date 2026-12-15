@@ -5,7 +5,8 @@
       <figure class="fd__ph"><img src="{{ f.foto }}" alt="Jimena Theaux trabajando en su escritorio de deciDATA" loading="lazy"></figure>
       <div class="fd__t">
         <div class="fd__in"><span class="lbl">Quién está detrás</span><h2>{{ f.nombre }}</h2><p class="bio">{{ f.bio }}</p>
-          <ul class="pills">{% for h in f.habilidades %}<li>{{ h }}</li>{% endfor %}</ul></div>
+          <ul class="pills">{% for h in f.habilidades %}<li>{{ h }}</li>{% endfor %}</ul>
+          <a class="btn btn--p fd__cta" href="#hablemos">Hablá con Jimena</a></div>
         <div class="fd__v">{% for v in f.valores %}<div><b>{{ v.titulo }}</b><span>{{ v.texto }}</span></div>{% endfor %}</div>
       </div>
     </div>

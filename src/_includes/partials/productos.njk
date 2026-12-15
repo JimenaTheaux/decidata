@@ -6,19 +6,19 @@
       {% for p in productos %}
       {% if p.estado == "disponible" %}
       <article class="pc rv" style="background:{{ p.fondo }}">
-        <div class="row"><b>Disponible</b><span>{{ p.firma }}</span></div>
+        <div class="row"><a class="pc__pill" href="{{ p.demo }}" target="_blank" rel="noopener">Disponible · probala →</a><span>{{ p.firma }}</span></div>
         <h3>{{ p.nombre }}</h3><p>{{ p.descripcion }}</p>
-        <div class="pc__dev">
+        <a class="pc__dev" href="{{ p.demo }}" target="_blank" rel="noopener" aria-label="Probar la demo de {{ p.nombre }}">
           {{ notebook(p.pantalla, "Panel de " + p.nombre + " en la compu") }}
           {{ celular(p.pantalla_celu, "App del alumno de " + p.nombre + " en el celular", p.celu_fondo) }}
-        </div>
+        </a>
         <div class="pc__cta"><a class="btn btn--p" style="background:{{ p.color }}" href="{{ p.demo }}" target="_blank" rel="noopener">Probar la demo</a><a class="btn btn--s" style="background:#fff;color:{{ p.color }}" href="{{ p.sitio }}" target="_blank" rel="noopener">{{ p.sitio | replace("https://", "") }}</a></div>
       </article>
       {% else %}
       <article class="pc rv">
         <div class="row"><b>Próximamente</b><span>{{ p.firma }}</span></div>
         <h3>{{ p.nombre }}</h3><p>{{ p.descripcion }}</p>
-        <div class="ronda"><img src="{{ p.isotipo }}" alt="Isotipo de {{ p.nombre }}{% if p.isotipo_provisorio %} (provisorio){% endif %}"></div>
+        <button type="button" class="ronda js-wl" data-wl="wl-{{ loop.index }}" aria-label="Anotarme para enterarme cuando salga {{ p.nombre }}"><img src="{{ p.isotipo }}" alt=""><span class="ronda__hint">Tocá y te avisamos cuando salga</span></button>
         <form class="wl js-form" action="{{ sitio.formspree }}" method="POST">
           <input type="hidden" name="_subject" value="Lista de espera {{ p.nombre }}">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
