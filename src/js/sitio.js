@@ -127,8 +127,10 @@
         if (matchMedia("(max-width:920px)").matches) b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       });
     });
-    bA.addEventListener("click", function () { auto = false; clearTimeout(tA); clearTimeout(tN); ver(false); });
-    bD.addEventListener("click", function () { auto = false; clearTimeout(tA); clearTimeout(tN); ver(true); });
+    var tg = bA.parentNode, unhint = function () { tg.classList.remove("tg--hint"); };
+    /* tocar el botón ya activo alterna: nadie se queda sin ver el cambio */
+    bA.addEventListener("click", function () { auto = false; clearTimeout(tA); clearTimeout(tN); unhint(); ver(bA.getAttribute("aria-pressed") === "true"); });
+    bD.addEventListener("click", function () { auto = false; clearTimeout(tA); clearTimeout(tN); unhint(); ver(bD.getAttribute("aria-pressed") !== "true"); });
     addEventListener("resize", thumb);
     requestAnimationFrame(thumb);
     if (hasIO && !reduce) {
@@ -136,6 +138,15 @@
       ioS.observe(stage);
     } else pick(0);
   }
+
+  /* ---------- productos próximos: tocar el isotipo lleva al email ---------- */
+  [].forEach.call(document.querySelectorAll(".js-wl"), function (b) {
+    b.addEventListener("click", function () {
+      var i = $(b.dataset.wl); if (!i) return;
+      i.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      setTimeout(function () { i.focus({ preventScroll: true }); }, reduce ? 0 : 350);
+    });
+  });
 
   /* ---------- carrusel de fotos ---------- */
   var fts = $("fts");
